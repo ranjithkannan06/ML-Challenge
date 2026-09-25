@@ -1,0 +1,23 @@
+{
+  "model": "ExactMatchBaseline",
+  "parameters": {
+    "match_address": false,
+    "lowercase": true
+  },
+  "validation_entities": 180658,
+  "metrics": {
+    "macro_f_0.5": 0.1937,
+    "macro_precision": 0.2586,
+    "macro_recall": 0.13936,
+    "singleton_accuracy": 0.67287,
+    "multi_match_f_beta": 0.16534,
+    "total_evaluated_entities": 180658,
+    "singleton_entities_count": 10094,
+    "multi_match_entities_count": 170564
+  },
+  "runtime_seconds": {
+    "total_time": 87.08,
+    "index_fit_time": 59.97,
+    "inference_time": 1.38
+  }
+}
