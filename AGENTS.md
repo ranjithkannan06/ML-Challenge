@@ -17,6 +17,9 @@ The project follows a strict phased engineering approach:
 - [x] **Phase 10C**: Fine-Tuned Matching Optimization (Completed — GPU Challenger CatBoost Deep $F_{0.5} = \mathbf{0.73393}$, Tri-Model GPU Ensemble $F_{0.5} = \mathbf{0.73511}$)
 - [x] **Phase 11**: Scaled Partitioned Test Inference Pipeline (Completed — 1,732,544 test S1 entities processed across France, US, India; 3,839,255 matches; 307,644 singletons; 100% official validation PASS)
 - [x] **Phase 12**: Submission Packaging & Final Verification (Completed — `scripts/package_submission.py`, `Antigravity_ER_Team_submission.zip` & `submission.zip` verified)
+- [ ] **Phase A**: Country-Tuned Thresholds + Global 1-to-1 Target Dedup -> scripts/run_phase_a_submit.py (In Progress - Expected 0.745-0.760)
+- [ ] **Phase B**: Phonetic + Postal + TF-IDF Features + Tri-Model GPU Ensemble -> scripts/run_phase_b_retrain.py (Planned - Expected 0.780-0.825)
+- [ ] **Phase C**: MiniLM FAISS Semantic Blocking -> scripts/run_phase_c_semantic_blocking.py (Planned - Expected 0.850-0.90+)
 
 > **CRITICAL RULE**: Never skip a phase without explicit user instructions. Follow the phased competition discipline strictly.
 
