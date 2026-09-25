@@ -6,12 +6,12 @@ The project follows a strict phased engineering approach:
 - [x] **Phase 1**: Dataset Discovery, Inspection & Data Audit (Completed)
 - [x] **Phase 2**: Problem Formulation & Validation Strategy (Completed)
 - [x] **Phase 3**: Baseline Solution (Completed — Benchmark $F_{0.5} = 0.19370$)
-- [ ] **Phase 4**: Normalization (Next)
-- [ ] **Phase 5**: Blocking
-- [ ] **Phase 6**: Pair Features
-- [ ] **Phase 7**: Matching Model
-- [ ] **Phase 8**: Threshold + Decision
-- [ ] **Phase 9**: Singleton + Multi-Match
+- [x] **Phase 4**: Normalization Pipeline (Completed)
+- [x] **Phase 5**: High-Recall Blocking (Completed — Enhanced $F_{0.5} = 0.55009$)
+- [x] **Phase 6**: Pair Features Engineering (Completed — 31 intrinsic features)
+- [x] **Phase 7**: Matching Model (Completed — LightGBM baseline $F_{0.5} = 0.56114$)
+- [x] **Phase 8**: Threshold + Decision (Completed — Calibrated peak $F_{0.5} = 0.59005$)
+- [ ] **Phase 9**: Singleton + Multi-Match (Next)
 - [ ] **Phase 10**: Hard Negatives + Error Analysis
 - [ ] **Phase 11**: Test Inference
 - [ ] **Phase 12**: Submission + Validation

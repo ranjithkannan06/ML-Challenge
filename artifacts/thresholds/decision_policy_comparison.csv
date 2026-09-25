@@ -1,0 +1,13 @@
+policy_name,base_threshold,margin_delta,conflict_threshold,source2_threshold,source3_threshold,macro_f_0.5,macro_precision,macro_recall,singleton_accuracy,multi_match_f_0.5
+Baseline_Fixed_0.50,0.5,None,None,None,None,0.56438,0.66486,0.42992,0.67555,0.55759
+Global_T_0.88,0.88,None,None,None,None,0.58763,0.71726,0.40635,0.90035,0.56854
+Margin_delta_0.10,0.88,0.1,None,None,None,0.58883,0.72084,0.40424,0.90035,0.56981
+Margin_delta_0.15,0.88,0.15,None,None,None,0.58763,0.71726,0.40635,0.90035,0.56854
+Margin_delta_0.20,0.88,0.2,None,None,None,0.58763,0.71726,0.40635,0.90035,0.56854
+Margin_delta_0.25,0.88,0.25,None,None,None,0.58763,0.71726,0.40635,0.90035,0.56854
+Conflict_elevated_0.90,0.88,None,0.9,None,None,0.58719,0.71685,0.40592,0.90035,0.56807
+Conflict_elevated_0.95,0.88,None,0.95,None,None,0.58576,0.71551,0.40439,0.90382,0.56634
+Source_S2_0.84_S3_0.92,0.88,None,None,0.84,0.92,0.58986,0.72196,0.40459,0.92005,0.56971
+Source_S2_0.92_S3_0.84,0.88,None,None,0.92,0.84,0.55452,0.6674,0.4028,0.78447,0.54048
+Source_S2_0.86_S3_0.90,0.88,None,None,0.86,0.9,0.59005,0.72145,0.40555,0.91425,0.57026
+Hybrid_Margin_0.20_Conflict_0.85,0.88,0.2,0.85,None,None,0.58763,0.71726,0.40635,0.90035,0.56854

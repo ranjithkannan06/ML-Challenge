@@ -13,11 +13,24 @@ In large-scale commercial platforms, business identity data arrives from multipl
 - [x] **Phase 5: High-Recall Blocking** (Completed — Enhanced $F_{0.5} = 0.55009$)
 - [x] **Phase 6: Pair Feature Engineering** (Completed — 31 intrinsic features)
 - [x] **Phase 7: Matching Classifier Model** (Completed — LightGBM peak $F_{0.5} = 0.56114$)
-- [ ] **Phase 8: Threshold & Decision Rules ($F_{0.5}$ Optimization)** (Next)
-- [ ] **Phase 9: Singleton & Multi-Match Post-Processing**
+- [x] **Phase 8: Threshold & Decision Rules ($F_{0.5}$ Optimization)** (Completed — Calibrated peak $F_{0.5} = 0.59005$)
+- [ ] **Phase 9: Singleton & Multi-Match Post-Processing** (Next)
 - [ ] **Phase 10: Hard Negatives & Error Analysis**
 - [ ] **Phase 11: Scaled Test Inference**
 - [ ] **Phase 12: Final Submission Packaging & Validation**
+
+---
+
+## Phase 8: Threshold Optimization & Calibrated Decision Policy
+- **Module**: `src/business_entity_resolution/decision.py` (`DecisionPolicy`, `ThresholdOptimizer`)
+- **Evaluated Scope**: 15,000 validation holdout entities, 623,094 candidate pairs scored by LightGBM
+- **Winning Policy**: `Source_S2_0.86_S3_0.90` (Source 2 threshold: 0.86, Source 3 threshold: 0.90, Global fallback: 0.88)
+- **Macro $F_{0.5}$ Score**: **`0.59005`** (**+4.55% relative gain** over baseline fixed 0.50 threshold `0.56438`)
+- **Macro Precision**: **`0.72145`** (rose from 0.66486, +8.5% gain)
+- **Macro Recall**: **`0.40555`**
+- **Singleton Accuracy**: **`0.91425`** (**+35.3% relative gain**, jumping from 67.55% to 91.43%)
+- **Pair False Positives**: Slashed by **75.4%** (from 10,548 down to 2,595 false positive pairs), retaining 90.5% of true positive pairs.
+- **Frozen Artifacts**: `artifacts/thresholds/optimal_decision_policy.json`, `reports/threshold_optimization_phase8.csv`, `artifacts/thresholds/threshold_sweep.csv`.
 
 ---
 
