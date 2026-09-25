@@ -1,0 +1,25 @@
+{
+  "model": "NormalizedFuzzyMatcher",
+  "parameters": {
+    "enable_sorted_key": true,
+    "enable_collapsed_key": true,
+    "enable_prefix_key": false,
+    "sample_size": 180658
+  },
+  "validation_entities": 180658,
+  "metrics": {
+    "macro_f_0.5": 0.55009,
+    "macro_precision": 0.67528,
+    "macro_recall": 0.37643,
+    "singleton_accuracy": 0.31236,
+    "multi_match_f_beta": 0.56416,
+    "total_evaluated_entities": 180658,
+    "singleton_entities_count": 10094,
+    "multi_match_entities_count": 170564
+  },
+  "runtime_seconds": {
+    "total_time": 309.63,
+    "index_fit_time": 270.49,
+    "inference_time": 28.39
+  }
+}
