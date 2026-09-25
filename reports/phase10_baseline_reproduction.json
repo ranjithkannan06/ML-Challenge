@@ -1,0 +1,32 @@
+{
+  "phase": "Phase 9 Reproduction",
+  "macro_f_0.5": 0.59098,
+  "macro_precision": 0.72203,
+  "macro_recall": 0.4067,
+  "singleton_accuracy": 0.9096176129779838,
+  "multi_match_f_beta": 0.57153,
+  "false_merge_rate": 0.09038238702201618,
+  "pair_level_recall": 0.3742765396965793,
+  "pair_level_precision": 0.896054872715555,
+  "blocking_candidate_recall": 0.44524775510988907,
+  "total_true_pairs": 52007,
+  "retrieved_true_pairs_by_blocking": 23156,
+  "predicted_true_pairs": 19465,
+  "mean_candidates_per_entity": 41.5396,
+  "median_candidates_per_entity": 4.0,
+  "p95_candidates_per_entity": 208.0,
+  "max_candidates_per_entity": 1650,
+  "total_evaluated_entities": 15000,
+  "total_singletons": 863,
+  "total_multi_match": 14137,
+  "policy": {
+    "threshold": 0.86,
+    "max_matches": 6,
+    "margin_delta": null,
+    "conflict_threshold": null,
+    "source2_threshold": 0.82,
+    "source3_threshold": 0.9,
+    "policy_name": "FineT0.86_S20.82_S30.90"
+  },
+  "runtime_seconds": 6.16
+}

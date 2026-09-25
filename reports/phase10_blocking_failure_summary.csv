@@ -1,0 +1,10 @@
+category,count,percentage
+token_subset_superset,12990,45.02
+spelling_variation_typo,4720,16.36
+address_match_name_divergence,4575,15.86
+high_token_overlap,3975,13.78
+shared_prefix_token,1416,4.91
+severe_name_divergence,1080,3.74
+shared_significant_token,91,0.32
+empty_name_after_norm,3,0.01
+acronym_abbreviation,1,0.0

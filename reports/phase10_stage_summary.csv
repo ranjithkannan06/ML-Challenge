@@ -1,0 +1,5 @@
+stage,count,percentage,description
+BLOCKED_OUT,28851,55.48,True match never entered candidate pool during blocking
+CANDIDATE_BUT_LOW_SCORE,3619,6.96,Candidate retrieved but model score < threshold
+CANDIDATE_AND_HIGH_SCORE_BUT_REJECTED,72,0.14,Score >= threshold but rejected by rank/policy limit
+CORRECTLY_RECOVERED,19465,37.43,True match correctly predicted in final output

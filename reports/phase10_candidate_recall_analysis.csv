@@ -1,0 +1,6 @@
+union_stage,strategies_included,true_matches_retrieved,blocking_recall,marginal_true_matches,total_candidate_pairs,marginal_candidates,mean_candidates_per_entity,median_candidates,p95_candidates,max_candidates,runtime_seconds
+U1 (Baseline: Exact + Sorted + Collapsed),"B1_exact_name, B1_sorted_name, B1_collapsed_name",23763,0.45692,23763,629068,629068,41.94,4.0,213.0,1645,0.11
+U2 (U1 + Core Name),"B1_exact_name, B1_sorted_name, B1_collapsed_name, B2_core_name, B2_core_sorted",24079,0.463,316,650263,21195,43.35,4.0,213.0,1645,0.12
+U3 (U2 + Two-Token Prefix),"B1_exact_name, B1_sorted_name, B1_collapsed_name, B2_core_name, B2_core_sorted, B3_prefix_2tokens",31483,0.60536,7404,886503,236240,59.1,12.0,216.0,1645,0.15
+U4 (U3 + Token + Address Num),"B1_exact_name, B1_sorted_name, B1_collapsed_name, B2_core_name, B2_core_sorted, B3_prefix_2tokens, B4_first_token_num",37088,0.71313,5605,1065547,179044,71.04,19.0,258.0,1646,0.15
+U5 (U4 + Prefix4 + Address Num),"B1_exact_name, B1_sorted_name, B1_collapsed_name, B2_core_name, B2_core_sorted, B3_prefix_2tokens, B4_first_token_num, B5_prefix4_num",39180,0.75336,2092,1154182,88635,76.95,24.0,281.0,1646,0.18

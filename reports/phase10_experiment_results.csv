@@ -1,0 +1,6 @@
+experiment_id,blocking_strategies,policy_name,threshold,source2_threshold,source3_threshold,blocking_recall,macro_f_0.5,macro_precision,macro_recall,singleton_accuracy,multi_match_f_beta,false_merge_rate,mean_candidates_per_entity,total_candidate_pairs,runtime_seconds
+E10.0_Baseline_U1,"B1_exact_name, B1_sorted_name, B1_collapsed_name",FineT0.86_S20.82_S30.90,0.86,0.82,0.9,0.42448,0.57345,0.69916,0.39444,0.90846,0.55299,0.09154,17.07,256103,34.74
+E10.1_Name_Prefix_U3,"B1_exact_name, B1_sorted_name, B1_collapsed_name, B2_core_name, B3_prefix_2tokens",FineT0.86_S20.82_S30.90,0.86,0.82,0.9,0.55702,0.37539,0.40803,0.35821,0.24102,0.38359,0.75898,30.39,455849,63.7
+E10.2_Name_AddrNum_U4,"B1_exact_name, B1_sorted_name, B1_collapsed_name, B2_core_name, B3_prefix_2tokens, B4_first_token_num",FineT0.86_S20.82_S30.90,0.86,0.82,0.9,0.63613,0.34593,0.3579,0.37474,0.14253,0.35834,0.85747,34.77,521500,57.3
+E10.3_Full_MultiView_U5,"B1_exact_name, B1_sorted_name, B1_collapsed_name, B2_core_name, B3_prefix_2tokens, B4_first_token_num, B5_prefix4_num",FineT0.86_S20.82_S30.90,0.86,0.82,0.9,0.66224,0.32704,0.33359,0.37287,0.12283,0.33951,0.87717,37.47,562030,65.29
+E10.4_Calibrated_MultiView,U5 (All multi-view keys),Recal_T0.88_S20.80_S30.88,0.88,0.8,0.88,0.66224,0.32721,0.334,0.37238,0.12399,0.33961,0.87601,37.47,562030,634.49

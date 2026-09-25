@@ -1,0 +1,9 @@
+strategy,true_matches_retrieved,blocking_recall,total_candidate_pairs,mean_candidates_per_entity,median_candidates,p95_candidates,runtime_seconds
+B1_exact_name,22830,0.43898,615870,41.06,4.0,206.0,0.12
+B1_sorted_name,16487,0.31702,330141,22.01,2.0,104.0,0.12
+B1_collapsed_name,7043,0.13542,138415,9.23,0.0,34.0,0.04
+B2_core_name,3497,0.06724,35474,2.36,0.0,8.0,0.04
+B2_core_sorted,2732,0.05253,16057,1.07,0.0,4.0,0.02
+B3_prefix_2tokens,26793,0.51518,396508,26.43,6.0,104.0,0.1
+B4_first_token_num,26566,0.51082,203570,13.57,3.0,72.0,0.1
+B5_prefix4_num,29398,0.56527,257800,17.19,4.0,96.0,0.09

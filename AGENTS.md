@@ -11,9 +11,9 @@ The project follows a strict phased engineering approach:
 - [x] **Phase 6**: Pair Features Engineering (Completed — 31 intrinsic features)
 - [x] **Phase 7**: Matching Model (Completed — LightGBM baseline $F_{0.5} = 0.56114$)
 - [x] **Phase 8**: Threshold + Decision (Completed — Calibrated peak $F_{0.5} = 0.59005$)
-- [ ] **Phase 9**: Singleton + Multi-Match (Next)
-- [ ] **Phase 10**: Hard Negatives + Error Analysis
-- [ ] **Phase 11**: Test Inference
+- [x] **Phase 9**: Singleton + Multi-Match (Completed — Calibrated peak $F_{0.5} = 0.59098$)
+- [x] **Phase 10**: Blocking Recall Recovery + Hard-Negative Forensic Analysis (Completed — Blocking recall lifted to 75.34%)
+- [ ] **Phase 11**: Hard-Negative Mining / Test Inference (Next)
 - [ ] **Phase 12**: Submission + Validation
 
 > **CRITICAL RULE**: Never skip a phase without explicit user instructions. Follow the phased competition discipline strictly.
