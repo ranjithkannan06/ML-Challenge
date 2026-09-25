@@ -1,0 +1,9 @@
+{
+  "threshold": 0.86,
+  "max_matches": 6,
+  "margin_delta": null,
+  "conflict_threshold": null,
+  "source2_threshold": 0.82,
+  "source3_threshold": 0.9,
+  "policy_name": "FineT0.86_S20.82_S30.90"
+}

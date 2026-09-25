@@ -9,8 +9,9 @@ __pycache__/
 *.so
 .pytest_cache/
 
-# Intermediate large numpy training caches
+# Intermediate large numpy training caches & candidate pool caches
 artifacts/models/*.npy
+artifacts/**/candidate_pools*.joblib
 
 # OS & editor artifacts
 .DS_Store

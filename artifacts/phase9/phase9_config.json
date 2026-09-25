@@ -1,0 +1,15 @@
+{
+  "phase": "Phase 9",
+  "winning_strategy": "FineT0.86_S20.82_S30.90",
+  "base_policy_path": "D:\\ml\\coding\\artifacts\\thresholds\\optimal_decision_policy.json",
+  "macro_f_0.5": 0.59098,
+  "delta_over_phase8": 0.0009299999999999864,
+  "total_experiments": 475,
+  "timestamp": "2026-09-25 11:41:03",
+  "param_total_evaluated_entities": "15000",
+  "param_singleton_entities_count": "863",
+  "param_multi_match_entities_count": "14137",
+  "param_source2_threshold": 0.82,
+  "param_source3_threshold": 0.9,
+  "param_threshold": 0.86
+}

@@ -1,0 +1,11 @@
+strategy,n_configs,best_f05,worst_f05,mean_f05
+H_fine_threshold,192,0.59098,0.52909,0.57851
+I_fine_plus_postproc,27,0.59098,0.47919,0.55173
+D_cardinality_guard,20,0.59005,0.583,0.58797
+A_singleton_gate,18,0.59005,0.4673,0.51715
+baseline,1,0.59005,0.59005,0.59005
+B_adaptive_margin,48,0.58974,0.58261,0.58732
+C_topk_fallback,9,0.58952,0.58821,0.58888
+F_lower_threshold_gate,40,0.5873,0.55747,0.57725
+G_source_lower_gate,48,0.58644,0.57413,0.58049
+E_composite,72,0.5863,0.56919,0.57754
