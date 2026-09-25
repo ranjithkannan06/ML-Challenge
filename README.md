@@ -1,1 +1,171 @@
-# ML-Challenge
+# Amazon ML Challenge 2026 — Business Entity Resolution
+
+## Project Purpose
+In large-scale commercial platforms, business identity data arrives from multiple independent sources (Source 1, Source 2, Source 3) contributing partial, noisy fragments without common identifiers. The goal is to build an entity resolution system that maps each Source 1 reference entity to all matching records from Source 2 and Source 3 (zero, one, or many matches).
+
+---
+
+## Phased Workflow Status
+- [x] **Phase 1: Dataset Discovery, Inspection & Data Audit** (Completed)
+- [x] **Phase 2: Problem Formulation & Validation Strategy** (Completed)
+- [x] **Phase 3: Baseline Solution** (Completed — Benchmark $F_{0.5} = 0.19370$)
+- [x] **Phase 4: Normalization Pipeline** (Completed)
+- [x] **Phase 5: High-Recall Blocking** (Completed — Enhanced $F_{0.5} = 0.55009$)
+- [x] **Phase 6: Pair Feature Engineering** (Completed — 31 intrinsic features)
+- [x] **Phase 7: Matching Classifier Model** (Completed — LightGBM peak $F_{0.5} = 0.56114$)
+- [ ] **Phase 8: Threshold & Decision Rules ($F_{0.5}$ Optimization)** (Next)
+- [ ] **Phase 9: Singleton & Multi-Match Post-Processing**
+- [ ] **Phase 10: Hard Negatives & Error Analysis**
+- [ ] **Phase 11: Scaled Test Inference**
+- [ ] **Phase 12: Final Submission Packaging & Validation**
+
+---
+
+## Phase 7: Matching Classifier Model Summary
+- **Module**: `src/business_entity_resolution/classifier.py` (`PairMatchingModel`, `MLPairMatcher`)
+- **Trained Models Compared**:
+  - **LogisticRegression**: Balanced L2 regularized linear classifier. Train Acc: 95.07%, Train AUC: 0.9929. Val Macro $F_{0.5} = 0.54777$.
+  - **LightGBM (Winning Architecture)**: Gradient boosted decision trees (100 estimators, lr=0.08, num_leaves=31). Train Acc: 96.96%, Train AUC: 0.9970. **Val Macro $F_{0.5} = \mathbf{0.56114}$**, Precision = `0.66119`, Recall = `0.42821`, Singleton Accuracy = `0.65897`.
+- **Key Enhancements**:
+  1. **Clean Intrinsic Pair Discrimination**: Eliminating artificial block rank leakage allowed the tree model to evaluate all multi-match candidates independently, jumping validation recall to **42.82%** (from 37.64%).
+  2. **Singleton Protection**: Address conflict penalization (`addr_num_conflict`) doubled singleton accuracy from **31.2%** to **65.9%**!
+  3. **Dominant Predictive Features**: Address token sort ratio (585 tree splits), address token Jaccard (488 splits), address length diff (435 splits), and address number Jaccard (218 splits).
+- **Saved Model**: `models/matching_classifier_lightgbm.joblib`
+- **Artifacts Saved**: `reports/model_comparison_phase7.csv`, `artifacts/models/phase7_classifier_scores.json`.
+
+---
+
+---
+
+## Phase 6: Pair Feature Engineering Summary
+- **Module**: `src/business_entity_resolution/features.py` (`PairFeatureExtractor`, `extract_pair_features`)
+- **Engineered Dimensions**: 33 pairwise features across 4 orthogonal domains:
+  1. **Name Similarity**: Exact, normalized, transliterated/collapsed, Jaro-Winkler, Levenshtein, token-sort ratio, token-set ratio, token Jaccard, common token count, character length difference & ratio.
+  2. **Address Similarity**: Exact, normalized, token sort ratio, token Jaccard, common token count, length difference.
+  3. **Address Numeric Verification**: House/building and postal PIN code token extraction, numeric agreement flag (`addr_num_match`), and numeric conflict flag (`addr_num_conflict`, correlation `-0.7019` with match label).
+  4. **Context & Cross Interactions**: Source origin (`is_source2`, `is_source3`), candidate set size, relative block rank, and interaction terms (`name_jw_x_addr_jaccard`, `name_match_x_addr_num_match`, `name_match_x_addr_conflict`).
+- **Validation Execution**: Extracted 26,693 labeled pairs in `2.20s` (speed: >500,000 pairs/sec).
+- **Top Discriminative Features**:
+  - `name_token_set_ratio`: Correlation `+0.8911` (Pos mean: 0.9150 vs Neg mean: 0.2998)
+  - `name_jw_collapsed`: Correlation `+0.8676` (Pos mean: 0.9210 vs Neg mean: 0.5142)
+  - `addr_token_jaccard`: Correlation `+0.8249` (Pos mean: 0.6562 vs Neg mean: 0.0117)
+  - `name_jw_x_addr_jaccard`: Correlation `+0.8157` (Pos mean: 0.5991 vs Neg mean: 0.0060)
+  - `addr_num_conflict`: Correlation `-0.7019` (Pos mean: 0.0836 vs Neg mean: 0.7725)
+- **Artifacts Saved**: `reports/feature_analysis.csv`, `artifacts/features/feature_summary.json`.
+
+---
+
+---
+
+## Phase 4 & 5: Enhanced Normalization & Blocking Benchmark
+- **Model**: Multi-Key Normalized Fuzzy Matcher (`NormalizedFuzzyMatcher`)
+- **Evaluated On**: 180,658 validation $S_1$ entities (leak-free stratified split)
+- **Macro $F_{0.5}$ Score**: **`0.55009`** (**+184.0% relative improvement** over baseline)
+- **Macro Precision**: **`0.67528`** (**+161.1% improvement** over baseline 0.25860)
+- **Macro Recall**: **`0.37643`** (**+170.1% improvement** over baseline 0.13936)
+- **Multi-Match $F_{0.5}$**: **`0.56416`** (**+241.2% improvement** over baseline 0.16534)
+- **Inference Speed**: `28.39s` across 180,658 entities (12,148,435 multi-key entries indexed across 10,320,219 records)
+- **Key Enhancements**:
+  1. **Cross-Jurisdiction Legal Suffix Stripping**: Cleanly strips 50+ legal forms (`Inc`, `LLC`, `Pvt Ltd`, `Private Limited`, `SARL`, `SAS`, etc.) before punctuation removal.
+  2. **Multilingual Script Bridging**: Devanagari transliteration via `unidecode` combined with duplicate consonant/vowel collapsing bridges Hindi-to-Latin discrepancies.
+  3. **Multi-Key Inverted Index**: Exact normalized, token-sorted, and transliterated keys index 10.3M records in sequential, memory-safe passes.
+  4. **Address Number Verification**: Disambiguates chain stores and branches by matching postal PIN codes and house numbers.
+
+---
+
+## Phase 3: Baseline Solution Benchmark
+- **Model**: Exact Lexical Match Baseline (`ExactMatchBaseline`)
+- **Evaluated On**: 180,658 validation $S_1$ entities (leak-free stratified split)
+- **Macro $F_{0.5}$ Score**: `0.19370` (Initial benchmark)
+- **Macro Precision**: `0.25860`
+- **Macro Recall**: `0.13936`
+- **Singleton Accuracy**: `0.67287` (10,094 singletons)
+- **Multi-Match $F_{0.5}$**: `0.16534` (170,564 entities)
+- **Inference Speed**: `1.38s` across 180k entities (Index fit: 59.97s across 10M records)
+- **Key Bottleneck Identified**: Exact matching misses ~86% of true matches due to legal suffixes, punctuation differences, abbreviations, and Devanagari/multilingual script differences. Directly motivates Phase 4 (Normalization) and Phase 5 (Blocking).
+
+---
+
+## Phase 2: Problem Formulation Summary
+1. **Mathematical Objective**:
+   - Official metric: Macro-Averaged $F_{0.5}$ score across all Source 1 entities:
+     $$F_{0.5} = \frac{1.25 \cdot \text{Precision} \cdot \text{Recall}}{0.25 \cdot \text{Precision} + \text{Recall}}$$
+   - Precision is weighted $2\times$ over recall: false merges on non-matches or singletons severely penalize the leaderboard score.
+2. **Cardinality Architecture**:
+   - **Singletons (0 matches)**: 5.58% of entities. Evaluated with 1.0 for predicting empty, 0.0 for any false merge.
+   - **1-to-1 matches**: 5.40% of entities.
+   - **1-to-many matches (2+ matches)**: 89.02% of entities (max 11 matches, average 3.46 matches).
+   - Multi-source contributions: Source 2 (48.36%), Source 3 (51.64%).
+   - Formulation: Two-stage retrieval-and-ranking architecture (High-Recall Candidate Generation $\to$ Calibrated Pairwise Classifier $\to$ Precision-Optimized Multi-Match Decision Rule).
+3. **Leak-Free Entity-Level Stratification**:
+   - Validation split uses strict entity-level partitioning on $S_1$ entities (stratified by country and match cardinality).
+   - Standard 90/10 split: 1,625,928 train entities / 180,658 validation entities.
+4. **Handling the Domain Shift (`France`)**:
+   - Test data introduces `France` (~15%), absent from training data. All features, normalizers, and blocking rules must be country-generalizable.
+
+---
+
+## Project Structure
+```
+D:\ml\coding\
+│
+├── src\
+│   └── business_entity_resolution\
+│       ├── __init__.py
+│       ├── data_loader.py          # Safe TSV loading & schema validation
+│       ├── eda.py                  # Reusable schema, text, & consistency audit functions
+│       ├── metrics.py              # Official Macro F_0.5 evaluation implementation
+│       └── splitting.py            # Leak-free stratified entity validation splitting
+│
+├── scripts\
+│   ├── run_eda.py                  # End-to-end Phase 1 execution script
+│   └── create_validation_split.py  # Phase 2 validation split generator
+│
+├── notebooks\
+│   ├── 01_eda.ipynb                # Interactive audit walkthrough
+│   └── 02_problem_formulation.ipynb# Formal problem formulation, metric curves, & roadmap
+│
+├── artifacts\
+│   ├── eda\                        # Phase 1 generated audit reports
+│   │   ├── dataset_summary.json
+│   │   ├── schema_report.csv
+│   │   ├── missing_values.csv
+│   │   ├── duplicate_report.csv
+│   │   ├── country_distribution.csv
+│   │   ├── name_statistics.csv
+│   │   ├── address_statistics.csv
+│   │   ├── ground_truth_summary.csv
+│   │   └── ground_truth_validation.csv
+│   └── splits\                     # Phase 2 reproducible validation splits
+│       ├── train_s1_ids.txt
+│       ├── val_s1_ids.txt
+│       └── split_summary.csv
+│
+├── config\
+│   └── local.yaml                  # Local dataset and artifact path configuration
+│
+├── tests\
+│   ├── test_data_loader.py         # Unit tests for data loading
+│   ├── test_metrics.py             # Unit tests for official F_0.5 metric & singletons
+│   └── test_splitting.py           # Unit tests for leak-free stratification
+│
+├── requirements.txt                # Pinned dependencies
+├── README.md
+└── AGENTS.md
+```
+
+---
+
+## Running Commands
+- **Run All Unit Tests**:
+  ```bash
+  python -m unittest discover tests
+  ```
+- **Run Phase 1 Data Audit**:
+  ```bash
+  python scripts/run_eda.py
+  ```
+- **Generate / Refresh Validation Split**:
+  ```bash
+  python scripts/create_validation_split.py
+  ```
