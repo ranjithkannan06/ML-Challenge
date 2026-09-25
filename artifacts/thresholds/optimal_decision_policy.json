@@ -1,9 +1,16 @@
 {
-  "threshold": 0.86,
+  "threshold": 0.75,
   "max_matches": 6,
-  "margin_delta": null,
+  "margin_delta": 0.15,
   "conflict_threshold": null,
-  "source2_threshold": 0.82,
-  "source3_threshold": 0.9,
-  "policy_name": "FineT0.86_S20.82_S30.90"
+  "source2_threshold": 0.8,
+  "source3_threshold": 0.75,
+  "policy_name": "Phase10B_Winner_T0.75_S20.80_S30.75_Margin0.15",
+  "model_path": "models/matching_classifier_model_c.joblib",
+  "features": "37_expanded",
+  "macro_f_0.5": 0.73053,
+  "macro_precision": 0.82361,
+  "macro_recall": 0.5823,
+  "singleton_accuracy": 0.89108,
+  "false_merge_rate": 0.10892
 }

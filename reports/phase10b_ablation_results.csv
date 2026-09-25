@@ -1,0 +1,7 @@
+component_tested,macro_f_0.5,delta_vs_baseline,comment
+Baseline (Phase 9),0.59098,0.0,Baseline U1 + Model A
++ High-Recall Blocking (U5) only,0.32698,-0.264,Collapse due to hard negatives
++ Hard-Negative Retraining (Model B),0.72946,0.13848,Restores precision significantly
++ 6 Expanded Discriminative Features (Model C),0.72906,0.13808,Suppresses prefix/address conflicts
++ Margin-based Decision Rule,0.73053,0.13955,Entity-level margin filtering
++ Probabilistic Linkage Ensemble,0.729,0.13802,Model C + Fellegi-Sunter

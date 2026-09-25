@@ -12,6 +12,7 @@ __pycache__/
 # Intermediate large numpy training caches & candidate pool caches
 artifacts/models/*.npy
 artifacts/**/candidate_pools*.joblib
+artifacts/candidates/*.joblib
 
 # OS & editor artifacts
 .DS_Store

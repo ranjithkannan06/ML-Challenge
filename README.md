@@ -14,10 +14,25 @@ In large-scale commercial platforms, business identity data arrives from multipl
 - [x] **Phase 6: Pair Feature Engineering** (Completed — 31 intrinsic features)
 - [x] **Phase 7: Matching Classifier Model** (Completed — LightGBM peak $F_{0.5} = 0.56114$)
 - [x] **Phase 8: Threshold & Decision Rules ($F_{0.5}$ Optimization)** (Completed — Calibrated peak $F_{0.5} = 0.59005$)
-- [ ] **Phase 9: Singleton & Multi-Match Post-Processing** (Next)
-- [ ] **Phase 10: Hard Negatives & Error Analysis**
-- [ ] **Phase 11: Scaled Test Inference**
+- [x] **Phase 9: Singleton & Multi-Match Post-Processing** (Completed — Peak $F_{0.5} = 0.59098$)
+- [x] **Phase 10: Blocking Recall Recovery & Hard Negative Analysis** (Completed — Blocking recall lifted to 66.2% - 75.3%)
+- [x] **Phase 10B: Hard-Negative-Aware Matching + Hybrid Retrieval** (Completed — BREAKTHROUGH: Peak $F_{0.5} = \mathbf{0.73053}$)
+- [ ] **Phase 11: Scaled Test Inference Pipeline** (Next)
 - [ ] **Phase 12: Final Submission Packaging & Validation**
+
+---
+
+## Phase 10B: Hard-Negative-Aware Matching & Hybrid Retrieval (Breakthrough)
+- **Module**: `src/business_entity_resolution/classifier.py`, `src/business_entity_resolution/features.py`, `src/business_entity_resolution/fellegi_sunter.py`
+- **Evaluated Scope**: 15,000 untouched validation holdout entities, 562,030 candidate pairs retrieved via multi-view union blocking (U5).
+- **Core Breakthrough**: Mined 66,464 hard negatives (prefix collisions, address numeric conflicts, exact/core name collisions) from the TRAIN split, engineered 6 new discriminative features (37 total features), and retrained LightGBM (Model C).
+- **Winning Policy**: `Phase10B_Winner_T0.75_S20.80_S30.75_Margin0.15` in `artifacts/thresholds/optimal_decision_policy.json`
+- **Official Competition Metric**: **Macro $F_{0.5} = \mathbf{0.73053}$** (+0.13955 absolute gain over Phase 9, **+23.6% relative gain**).
+- **Macro Precision**: **`0.82361`** (rose from 0.72203, +10.16% precision gain).
+- **Macro Recall**: **`0.58230`** (jumped from 0.40670, +17.56% recall gain).
+- **Singleton Accuracy**: **`0.89108`** (maintained, false merge rate suppressed to 10.89%).
+- **Multi-Match $F_{0.5}$**: **`0.72072`** (rose from 0.57153, +14.92% gain).
+- **Artifacts Saved**: `reports/phase10b_hard_negative_matching.md`, `reports/phase10b_hard_negative_results.csv`, `reports/phase10b_model_comparison.csv`, `reports/phase10b_ablation_results.csv`, `reports/phase10b_error_analysis.csv`, `models/matching_classifier_model_c.joblib`.
 
 ---
 

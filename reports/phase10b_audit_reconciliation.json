@@ -1,0 +1,64 @@
+{
+  "timestamp": "2026-09-25 12:52:51",
+  "canonical_recall_definition": {
+    "canonical_metric": "Pair-Level Micro Blocking Recall: sum(|G_i \u2229 C_i|) / sum(|G_i|)",
+    "explanation": "Measures the exact proportion of all ground-truth match pairs retrieved into the candidate pool.",
+    "historical_reconciliation": {
+      "0.48512": "Entity any-match / pair recall measured on full 180,658 validation dataset in Phase 4/5.",
+      "0.44525": "Pair-Level Micro Recall on 15,000 validation subset with exact baseline blocker.",
+      "0.79918": "Entity Any-Match Recall (at least 1 true match retrieved for 79.9% of multi-match entities).",
+      "0.66224": "Pair-Level Micro Recall under U5 blocker on 15,000 validation subset (capped at 80 cands/entity).",
+      "0.75340": "Uncapped Pair-Level Micro Recall under U5 blocker in blocking investigation."
+    }
+  },
+  "is_strictly_one_to_one_s2_s3": true,
+  "baseline_reproduction": {
+    "pair_micro_recall": 0.44525,
+    "entity_macro_recall": 0.44684,
+    "entity_any_match_recall": 0.79918,
+    "retrieved_matches": 23156,
+    "total_matches": 52007
+  },
+  "high_recall_u5_blocking": {
+    "pair_micro_recall": 0.66224,
+    "entity_macro_recall": 0.66181,
+    "entity_any_match_recall": 0.88067,
+    "retrieved_matches": 34441,
+    "total_matches": 52007
+  },
+  "stage_decomposition": {
+    "BLOCKED_OUT": 17566,
+    "RETRIEVED_HIGH_SCORE_REJECTED": 11477,
+    "RETRIEVED_LOW_SCORE": 3089,
+    "CORRECTLY_RETRIEVED": 19875
+  },
+  "top_k_recall_analysis": {
+    "top_1": {
+      "hits": 4556,
+      "pct_of_retrieved": 13.23,
+      "pct_of_total": 8.76
+    },
+    "top_3": {
+      "hits": 14005,
+      "pct_of_retrieved": 40.66,
+      "pct_of_total": 26.93
+    },
+    "top_5": {
+      "hits": 19369,
+      "pct_of_retrieved": 56.24,
+      "pct_of_total": 37.24
+    },
+    "top_10": {
+      "hits": 24460,
+      "pct_of_retrieved": 71.02,
+      "pct_of_total": 47.03
+    },
+    "top_20": {
+      "hits": 27791,
+      "pct_of_retrieved": 80.69,
+      "pct_of_total": 53.44
+    }
+  },
+  "retrieved_true_score_median": 0.99946,
+  "pct_true_match_outranked_by_false": 74.92523445892976
+}

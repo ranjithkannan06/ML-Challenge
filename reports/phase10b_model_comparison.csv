@@ -1,0 +1,6 @@
+model,training,features,U5_Macro_F0.5,Precision,False_Merge_Rate
+Model A (Baseline),Positives + Exact Negatives,31,0.32698,0.3346,0.8760139049826188
+Model B (Hard-Neg),Positives + Multi-View Hard Negs,31,0.72946,0.81633,0.11355735805330243
+Model C (Hard-Neg + Expanded),Positives + Multi-View Hard Negs,37,0.72906,0.81681,0.10892236384704519
+Fellegi-Sunter,Probabilistic Log-Likelihood Ratio,5 gamma,0.57249,0.62323,0.4797219003476246
+Ensemble (Model C + FS),Model C (85%) + FS (15%),37 + gamma,0.729,0.81794,0.10196987253765932

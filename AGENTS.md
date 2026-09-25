@@ -13,8 +13,9 @@ The project follows a strict phased engineering approach:
 - [x] **Phase 8**: Threshold + Decision (Completed — Calibrated peak $F_{0.5} = 0.59005$)
 - [x] **Phase 9**: Singleton + Multi-Match (Completed — Calibrated peak $F_{0.5} = 0.59098$)
 - [x] **Phase 10**: Blocking Recall Recovery + Hard-Negative Forensic Analysis (Completed — Blocking recall lifted to 75.34%)
-- [ ] **Phase 11**: Hard-Negative Mining / Test Inference (Next)
-- [ ] **Phase 12**: Submission + Validation
+- [x] **Phase 10B**: Hard-Negative-Aware Matching + Hybrid Retrieval (Completed — BREAKTHROUGH: Macro $F_{0.5} = \mathbf{0.73053}$, Precision $= 0.82361$, Recall $= 0.58230$)
+- [ ] **Phase 11**: Scaled Test Inference Pipeline (Next)
+- [ ] **Phase 12**: Submission Packaging & Final Verification
 
 > **CRITICAL RULE**: Never skip a phase without explicit user instructions. Follow the phased competition discipline strictly.
 
