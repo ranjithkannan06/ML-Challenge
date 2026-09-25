@@ -135,39 +135,76 @@ def run_country_partition(
     STRATS = ["B1_exact_name", "B1_sorted_name", "B1_collapsed_name",
               "B2_core_name", "B3_prefix_2tokens", "B4_first_token_num", "B5_prefix4_num"]
 
-    # Build blocking index
-    print(f"  Building {country} blocking index...", flush=True)
-    t0_idx = time.time()
-    indices = {s: defaultdict(set) for s in STRATS}
-    cand_records = {}
+    # 1. Extract target blocking keys for this country
+    print(f"  [{country} 1/3] Extracting target blocking keys...", flush=True)
+    target_keys_by_strat: Dict[str, Set[Tuple]] = defaultdict(set)
+    for rec in s1_records:
+        rec["bkeys"] = extract_blocking_keys_local(
+            rec["business_name"], rec["business_address"], rec["country"]
+        )
+        rec["norm_name"] = normalize_business_name(rec["business_name"], strip_legal=True)
+        rec["norm_addr"] = normalize_address(rec["business_address"])
+        rec["numbers"] = extract_address_numbers(rec["business_address"])
+        for strat, klist in rec["bkeys"].items():
+            target_keys_by_strat[strat].update(klist)
 
-    for src_path in [test_s2_path, test_s3_path]:
+    total_keys = sum(len(v) for v in target_keys_by_strat.values())
+    print(f"  Indexed {total_keys:,} unique target keys for {country}.", flush=True)
+
+    # 2. Scan Source 2 and Source 3, retaining only relevant candidates
+    print(f"  [{country} 2/3] Indexing relevant candidates from Source 2 and 3...", flush=True)
+    t0_idx = time.time()
+    indices = {s: defaultdict(list) for s in STRATS}
+    cand_records: Dict[str, dict] = {}
+
+    for src_path, src_label in [(test_s2_path, "Source 2"), (test_s3_path, "Source 3")]:
+        t0_src = time.time()
+        matched = 0
+        total_rows = 0
         with open(src_path, "r", encoding="utf-8") as f:
             f.readline()
             for line in f:
+                total_rows += 1
                 parts = line.strip().split("\t")
                 if len(parts) < 4:
                     continue
                 cid, n_raw, a_raw, c_raw = parts[0], parts[1], parts[2], parts[3]
                 if c_raw.strip() != country:
                     continue
-                norm_name = normalize_business_name(n_raw, strip_legal=True)
-                cand_records[cid] = {
-                    "entity_id": cid, "business_name": n_raw, "norm_name": norm_name,
-                    "business_address": a_raw, "norm_addr": normalize_address(a_raw),
-                    "country": c_raw, "numbers": extract_address_numbers(a_raw),
-                }
-                for strat, key_list in extract_blocking_keys_local(n_raw, a_raw, c_raw.strip()).items():
-                    if strat in indices:
-                        for k in key_list:
-                            indices[strat][k].add(cid)
 
-    print(f"  Index built: {len(cand_records):,} candidates in {time.time()-t0_idx:.1f}s", flush=True)
+                bkeys = extract_blocking_keys_local(n_raw, a_raw, c_raw.strip())
+                matched_any = False
+                for strat, klist in bkeys.items():
+                    tset = target_keys_by_strat.get(strat, set())
+                    for k in klist:
+                        if k in tset:
+                            indices[strat][k].append(cid)
+                            matched_any = True
 
-    for rec in s1_records:
-        rec["bkeys"] = extract_blocking_keys_local(
-            rec["business_name"], rec["business_address"], rec["country"]
-        )
+                if matched_any:
+                    matched += 1
+                    if cid not in cand_records:
+                        cand_records[cid] = {
+                            "entity_id": cid, "business_name": n_raw,
+                            "norm_name": normalize_business_name(n_raw, strip_legal=True),
+                            "business_address": a_raw, "norm_addr": normalize_address(a_raw),
+                            "country": c_raw.strip(), "numbers": extract_address_numbers(a_raw),
+                        }
+        print(f"  Scanned {src_label}: {total_rows:,} rows -> {matched:,} relevant hits ({len(cand_records):,} unique candidate records) in {time.time()-t0_src:.1f}s", flush=True)
+
+    del target_keys_by_strat
+
+    # 3. Prune explosive buckets (> 200 candidates)
+    pruned = 0
+    for strat in ["B2_core_name", "B3_prefix_2tokens", "B4_first_token_num", "B5_prefix4_num"]:
+        keys_to_del = [k for k, v in indices[strat].items() if len(v) > 200]
+        for k in keys_to_del:
+            del indices[strat][k]
+            pruned += 1
+    if pruned:
+        print(f"  Pruned {pruned:,} explosive buckets (>200 candidates).", flush=True)
+
+    print(f"  Total relevant candidates: {len(cand_records):,} in {time.time()-t0_idx:.1f}s", flush=True)
 
     t0_infer = time.time()
     total_cands = 0

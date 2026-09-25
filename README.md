@@ -5,6 +5,22 @@ In large-scale commercial platforms, business identity data arrives from multipl
 
 ---
 
+## Current best: Stage 2 (public leaderboard 0.943, local validation 0.9644)
+
+| Folder | Contents |
+|---|---|
+| `stage2_pipeline/` | Complete runnable pipeline (code package for the final zip); start with its `README.md` and `src/run_stage2.sh` |
+| `models/stage2/` | Saved Stage-1 fold models, Stage-2 model, `stage2_bundle.json` (feature schema + decision rule) |
+| `reports/stage2/` | Ablation (`comparison.md`), integration report, run stats, validator result, logs |
+| `output_stage2/` | The submitted `matching_results.tsv` (LB 0.943) and `candidate_pairs.tsv` |
+
+Dataset: use the clean copy `D:\ml\data_orig\dataset` (the local `student_resource` `train_source1.tsv` is corrupted).
+Large intermediates (normalized parquet, retrieval caches, features) live in `D:\ml\ber_work\artifacts\base`
+(`BER_ARTIFACTS`). `output/` still holds the earlier 0.709 submission. `scripts/v2_*.py` and
+`src/business_entity_resolution/v2/` are an older draft superseded by `stage2_pipeline/`.
+
+---
+
 ## Phased Workflow Status
 - [x] **Phase 1: Dataset Discovery, Inspection & Data Audit** (Completed)
 - [x] **Phase 2: Problem Formulation & Validation Strategy** (Completed)

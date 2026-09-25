@@ -1,0 +1,13 @@
+# Versions the pipeline was developed and tested with (Python 3.13, CUDA 12.8).
+# Also runs on Google Colab's preinstalled stack (pandas 2.2+, torch 2.x, xgboost 2.x+);
+# on Colab only unidecode and rapidfuzz need installing.
+numpy==2.5.3
+pandas==3.0.6
+pyarrow==25.0.1
+scikit-learn==1.9.0
+scipy==1.18.0
+torch==2.11.0
+xgboost==3.4.1
+rapidfuzz==3.14.6
+unidecode==1.4.0
+psutil==7.2.2

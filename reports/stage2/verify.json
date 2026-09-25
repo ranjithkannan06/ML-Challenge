@@ -1,0 +1,33 @@
+{
+  "checks": {
+    "test_s1": 1732544,
+    "test_s2": 4887273,
+    "test_s3": 5082316,
+    "matching_rows": 1732544,
+    "matching_duplicate_s1_rows": 0,
+    "matching_missing_s1": 0,
+    "matching_unknown_s1": 0,
+    "matching_pairs": 5762642,
+    "matching_duplicate_ids_within_row": 0,
+    "matching_invalid_prefix": 0,
+    "matching_nonexistent_ids": 0,
+    "matching_malformed_lists": 0,
+    "candidate_rows": 1732544,
+    "candidate_duplicate_s1_rows": 0,
+    "candidate_missing_s1": 0,
+    "candidate_unknown_s1": 0,
+    "candidate_pairs": 66370000,
+    "candidate_duplicate_ids_within_row": 0,
+    "candidate_invalid_prefix": 0,
+    "candidate_nonexistent_ids": 0,
+    "candidate_malformed_lists": 0,
+    "final_matches_missing_from_candidates": 0,
+    "final_matches": 5762642,
+    "singletons": 91821,
+    "single_match_entities": 114032,
+    "multi_match_entities": 1526691,
+    "s2_matches": 2799300,
+    "s3_matches": 2963342
+  },
+  "validator_pass": true
+}

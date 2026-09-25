@@ -1,0 +1,77 @@
+Dataset root: D:\ml\data_orig\dataset
+  ok  train/train_source1.tsv           210,069,713 bytes
+  ok  train/train_source2.tsv           489,301,488 bytes
+  ok  train/train_source3.tsv           503,705,637 bytes
+  ok  train/train_ground_truth.tsv      127,015,583 bytes
+  ok  test/test_source1.tsv             175,022,086 bytes
+  ok  test/test_source2.tsv             509,456,422 bytes
+  ok  test/test_source3.tsv             506,002,772 bytes
+Base feature count: 47
+19 street-number features: 19
+17 sibling features: 17
+Total additional features: 36
+Final feature count: stage1 66, stage2 83
+competition=matched: 1,732,544 queries of 1,732,544 -> 7 group(s) (train density 0.1359, per-group test density 0.1429)
+  France: 100,000/259,452 queries  RAM 3.7 GiB  73s
+  France: 200,000/259,452 queries  RAM 2.8 GiB  128s
+  France: 259,452/259,452 queries  RAM 2.6 GiB  162s
+France: 259,452 queries, 11,060,037 candidate pairs, 857,807 matches, 167s
+  India: 100,000/809,986 queries  RAM 6.1 GiB  127s
+  India: 200,000/809,986 queries  RAM 5.4 GiB  192s
+  India: 300,000/809,986 queries  RAM 5.2 GiB  256s
+  India: 400,000/809,986 queries  RAM 5.0 GiB  326s
+  India: 500,000/809,986 queries  RAM 5.3 GiB  418s
+  India: 600,000/809,986 queries  RAM 5.0 GiB  509s
+  India: 700,000/809,986 queries  RAM 4.9 GiB  585s
+  India: 800,000/809,986 queries  RAM 4.9 GiB  651s
+  India: 809,986/809,986 queries  RAM 4.3 GiB  658s
+India: 809,986 queries, 32,445,083 candidate pairs, 2,634,828 matches, 672s
+  US: 100,000/663,106 queries  RAM 5.1 GiB  92s
+  US: 200,000/663,106 queries  RAM 5.2 GiB  143s
+  US: 300,000/663,106 queries  RAM 5.2 GiB  193s
+  US: 400,000/663,106 queries  RAM 5.3 GiB  244s
+  US: 500,000/663,106 queries  RAM 5.3 GiB  293s
+  US: 600,000/663,106 queries  RAM 5.4 GiB  343s
+  US: 663,106/663,106 queries  RAM 5.2 GiB  375s
+US: 663,106 queries, 22,864,880 candidate pairs, 2,270,007 matches, 387s
+{
+  "candidate_pairs": 66370000,
+  "duplicate_candidate_pairs": 0,
+  "inf_values": 0,
+  "rows_scored": 66370000,
+  "tag": "all",
+  "dataset_root": "D:\\ml\\data_orig\\dataset",
+  "artifacts": "D:\\ml\\ber_work\\artifacts\\base",
+  "models": "D:\\ml\\ber_work\\artifacts\\experiments\\stage2_test\\models",
+  "xgb_device": "cuda",
+  "competition": "matched",
+  "competition_groups": 7,
+  "queries": 1732544,
+  "test_s1_total": 1732544,
+  "entities_with_matches": 1640723,
+  "timings_s": {
+    "load_pairs": 119.5,
+    "features": 758.7,
+    "xgboost": 204.4,
+    "decision": 31.3,
+    "write": 97.1
+  },
+  "total_runtime_s": 1232,
+  "peak_ram_gib": 9.4,
+  "peak_vram_mib_device": 2633,
+  "policy": {
+    "rule": "expF",
+    "param": 0.2,
+    "excl": false
+  },
+  "model_bundle": {
+    "source_experiment": "stage2_001",
+    "variant": "+ Number + Sibling",
+    "val_f05_reproduced": 0.9644355050160699,
+    "stage1_best_iterations": [
+      492,
+      601
+    ],
+    "stage2_best_iteration": 383
+  }
+}

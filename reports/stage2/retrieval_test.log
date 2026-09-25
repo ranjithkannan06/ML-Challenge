@@ -1,0 +1,10 @@
+queries=1,732,544
+  France: queries 259,452/259,452 172s
+France: 259,452 queries done in 173s
+  India: queries 400,000/809,986 807s
+  India: queries 800,000/809,986 1612s
+  India: queries 809,986/809,986 1683s
+India: 809,986 queries done in 1686s
+  US: queries 400,000/663,106 646s
+  US: queries 663,106/663,106 1081s
+US: 663,106 queries done in 1084s

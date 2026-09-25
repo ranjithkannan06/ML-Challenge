@@ -25,3 +25,12 @@ catboost_info/
 staging/
 submission/*.zip
 output/*.tsv
+output_stage2/*.tsv
+
+# Intermediate large V2 artifacts & caches
+artifacts/v2/norm/
+artifacts/v2/cand/
+artifacts/v2/feat/
+artifacts/v2/*.parquet
+artifacts/v2/*.pt
+artifacts/v2/*.npz
