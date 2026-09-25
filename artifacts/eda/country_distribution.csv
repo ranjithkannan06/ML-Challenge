@@ -1,0 +1,17 @@
+dataset,split,country,count,percentage,missing_country_count
+train_source1,train,US,1083416,59.9704,1
+train_source1,train,India,723169,40.0296,1
+train_source1,train,<MISSING>,1,0.0001,1
+train_source2,train,US,3016817,59.9215,0
+train_source2,train,India,2017799,40.0785,0
+train_source3,train,US,3170056,59.9753,0
+train_source3,train,India,2115547,40.0247,0
+test_source1,test,India,809986,46.7513,0
+test_source1,test,US,663106,38.2735,0
+test_source1,test,France,259452,14.9752,0
+test_source2,test,India,2312565,47.3181,0
+test_source2,test,US,1871330,38.2899,0
+test_source2,test,France,703378,14.392,0
+test_source3,test,India,2405000,47.3209,0
+test_source3,test,US,1945701,38.2837,0
+test_source3,test,France,731615,14.3953,0

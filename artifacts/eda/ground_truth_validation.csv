@@ -1,0 +1,10 @@
+check,status,issue_count,details
+duplicate_s1_rows_in_gt,PASS,0,Found 0 duplicate source1_entity_id rows in train_ground_truth.tsv
+train_s1_ids_missing_from_gt,PASS,0,0 IDs from train_source1.tsv are missing from ground truth
+gt_s1_ids_not_in_train_s1,WARN,400235,400235 IDs in train_ground_truth.tsv do not exist in train_source1.tsv
+invalid_s2_matched_ids,PASS,0,0 matched IDs with prefix S2- do not exist in train_source2.tsv
+invalid_s3_matched_ids,PASS,0,0 matched IDs with prefix S3- do not exist in train_source3.tsv
+s1_ids_in_matched_lists,PASS,0,0 matched IDs have S1- prefix (ground truth must only contain S2/S3)
+unknown_prefix_matched_ids,PASS,0,0 matched IDs have unexpected prefixes
+duplicate_ids_within_row,PASS,0,0 duplicate matched IDs found within the same ground-truth row
+malformed_match_list_entries,PASS,0,0 malformed or invalid ID strings in match lists

@@ -1,0 +1,19 @@
+# Data archives & raw datasets
+*.zip
+*.tar.gz
+
+# Python cache & bytecode
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.pytest_cache/
+
+# Intermediate large numpy training caches
+artifacts/models/*.npy
+
+# OS & editor artifacts
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/

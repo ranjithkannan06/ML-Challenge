@@ -1,0 +1,24 @@
+metric,value,percentage,description
+total_ground_truth_rows,2206821.0,100.0,Total rows in train_ground_truth.tsv
+unique_source1_entities_in_gt,2206821.0,100.0,Unique source1_entity_id in GT
+zero_match_entities,123247.0,5.585,S1 entities with 0 matches (singletons)
+one_match_entities,119157.0,5.399,S1 entities with exactly 1 match (1-to-1)
+multi_match_entities,1964417.0,89.016,S1 entities with 2+ matches (1-to-many)
+total_s2_matches,3693619.0,48.356,Total matches pointing to Source 2
+total_s3_matches,3944746.0,51.644,Total matches pointing to Source 3
+total_matches_overall,7638365.0,100.0,Sum of all matched S2 + S3 entities
+average_matches_per_s1,3.461,,Mean matches per Source 1 entity
+median_matches_per_s1,3.0,,Median matches per Source 1 entity
+maximum_matches_single_s1,11.0,,Maximum matches assigned to a single Source 1 entity
+distribution_count_0,123247.0,5.585,Entities with 0 matches
+distribution_count_1,119157.0,5.399,Entities with 1 match
+distribution_count_2,375212.0,17.002,Entities with 2 matches
+distribution_count_3,530841.0,24.055,Entities with 3 matches
+distribution_count_4,484115.0,21.937,Entities with 4 matches
+distribution_count_5,321957.0,14.589,Entities with 5 matches
+distribution_count_6_to_10,252255.0,11.431,Entities with 6 to 10 matches
+distribution_count_11_plus,37.0,0.002,Entities with 11 or more matches
+train_s1_records,1806586.0,,Total records in train_source1.tsv
+train_s1_in_gt,1806586.0,100.0,Train S1 records present in GT
+gt_records_not_in_train_s1,400235.0,18.136,GT records NOT present in train_source1.tsv
+train_s1_not_in_gt,0.0,0.0,Train S1 records missing from GT

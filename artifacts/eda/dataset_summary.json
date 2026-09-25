@@ -1,0 +1,170 @@
+{
+  "dataset_root": "D:\\ml\\6ab10eb3b23ba_student_resource\\student_resource\\dataset",
+  "total_disk_mb": 2403.81,
+  "total_records_all_files": 26035759,
+  "total_execution_time_seconds": 256.63,
+  "datasets": {
+    "train_source1": {
+      "filename": "train_source1.tsv",
+      "rows": 1806586,
+      "columns": 4,
+      "disk_mb": 200.34,
+      "memory_ram_mb": 212.24,
+      "load_time_seconds": 3.11,
+      "audit_time_seconds": 12.73
+    },
+    "train_source2": {
+      "filename": "train_source2.tsv",
+      "rows": 5034616,
+      "columns": 4,
+      "disk_mb": 466.63,
+      "memory_ram_mb": 601.07,
+      "load_time_seconds": 8.85,
+      "audit_time_seconds": 40.58
+    },
+    "train_source3": {
+      "filename": "train_source3.tsv",
+      "rows": 5285603,
+      "columns": 4,
+      "disk_mb": 480.37,
+      "memory_ram_mb": 621.51,
+      "load_time_seconds": 9.0,
+      "audit_time_seconds": 42.72
+    },
+    "test_source1": {
+      "filename": "test_source1.tsv",
+      "rows": 1732544,
+      "columns": 4,
+      "disk_mb": 166.91,
+      "memory_ram_mb": 213.18,
+      "load_time_seconds": 3.02,
+      "audit_time_seconds": 11.24
+    },
+    "test_source2": {
+      "filename": "test_source2.tsv",
+      "rows": 4887273,
+      "columns": 4,
+      "disk_mb": 485.86,
+      "memory_ram_mb": 616.36,
+      "load_time_seconds": 8.8,
+      "audit_time_seconds": 36.76
+    },
+    "test_source3": {
+      "filename": "test_source3.tsv",
+      "rows": 5082316,
+      "columns": 4,
+      "disk_mb": 482.56,
+      "memory_ram_mb": 618.27,
+      "load_time_seconds": 8.91,
+      "audit_time_seconds": 37.25
+    },
+    "train_ground_truth": {
+      "filename": "train_ground_truth.tsv",
+      "rows": 2206821,
+      "columns": 2,
+      "disk_mb": 121.13,
+      "memory_ram_mb": 150.6,
+      "load_time_seconds": 2.4,
+      "audit_time_seconds": 5.18
+    }
+  },
+  "alignment_summary": {
+    "total_s1_train_records": 1806586,
+    "train_s1_entities_in_gt": 1806586,
+    "gt_entities_not_in_train_s1": 400235,
+    "train_s1_entities_not_in_gt": 0
+  },
+  "entity_id_summary": [
+    {
+      "dataset": "train_source1",
+      "id_column": "entity_id",
+      "total_ids": 1806586,
+      "unique_ids": 1806586,
+      "duplicate_ids": 0,
+      "missing_ids": 0,
+      "prefix_counts": {
+        "S1": 1806586
+      },
+      "valid_format_count": 1806586,
+      "unexpected_format_count": 0
+    },
+    {
+      "dataset": "train_source2",
+      "id_column": "entity_id",
+      "total_ids": 5034616,
+      "unique_ids": 5034616,
+      "duplicate_ids": 0,
+      "missing_ids": 0,
+      "prefix_counts": {
+        "S2": 5034616
+      },
+      "valid_format_count": 5034616,
+      "unexpected_format_count": 0
+    },
+    {
+      "dataset": "train_source3",
+      "id_column": "entity_id",
+      "total_ids": 5285603,
+      "unique_ids": 5285603,
+      "duplicate_ids": 0,
+      "missing_ids": 0,
+      "prefix_counts": {
+        "S3": 5285603
+      },
+      "valid_format_count": 5285603,
+      "unexpected_format_count": 0
+    },
+    {
+      "dataset": "test_source1",
+      "id_column": "entity_id",
+      "total_ids": 1732544,
+      "unique_ids": 1732544,
+      "duplicate_ids": 0,
+      "missing_ids": 0,
+      "prefix_counts": {
+        "S1": 1732544
+      },
+      "valid_format_count": 1732544,
+      "unexpected_format_count": 0
+    },
+    {
+      "dataset": "test_source2",
+      "id_column": "entity_id",
+      "total_ids": 4887273,
+      "unique_ids": 4887273,
+      "duplicate_ids": 0,
+      "missing_ids": 0,
+      "prefix_counts": {
+        "S2": 4887273
+      },
+      "valid_format_count": 4887273,
+      "unexpected_format_count": 0
+    },
+    {
+      "dataset": "test_source3",
+      "id_column": "entity_id",
+      "total_ids": 5082316,
+      "unique_ids": 5082316,
+      "duplicate_ids": 0,
+      "missing_ids": 0,
+      "prefix_counts": {
+        "S3": 5082316
+      },
+      "valid_format_count": 5082316,
+      "unexpected_format_count": 0
+    },
+    {
+      "dataset": "train_ground_truth",
+      "id_column": "source1_entity_id",
+      "total_ids": 2206821,
+      "unique_ids": 2206821,
+      "duplicate_ids": 0,
+      "missing_ids": 0,
+      "prefix_counts": {
+        "S1": 2206821
+      },
+      "valid_format_count": 2206821,
+      "unexpected_format_count": 0
+    }
+  ]
+}
