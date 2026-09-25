@@ -19,3 +19,9 @@ artifacts/candidates/*.joblib
 Thumbs.db
 .vscode/
 .idea/
+
+# Experiment & staging artifacts
+catboost_info/
+staging/
+submission/*.zip
+output/*.tsv

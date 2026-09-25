@@ -17,8 +17,46 @@ In large-scale commercial platforms, business identity data arrives from multipl
 - [x] **Phase 9: Singleton & Multi-Match Post-Processing** (Completed — Peak $F_{0.5} = 0.59098$)
 - [x] **Phase 10: Blocking Recall Recovery & Hard Negative Analysis** (Completed — Blocking recall lifted to 66.2% - 75.3%)
 - [x] **Phase 10B: Hard-Negative-Aware Matching + Hybrid Retrieval** (Completed — BREAKTHROUGH: Peak $F_{0.5} = \mathbf{0.73053}$)
-- [ ] **Phase 11: Scaled Test Inference Pipeline** (Next)
-- [ ] **Phase 12: Final Submission Packaging & Validation**
+- [x] **Phase 10C: Fine-Tuned Matching Optimization** (Completed — GPU Challenger CatBoost Deep $F_{0.5} = \mathbf{0.73393}$, Tri-Model GPU Ensemble $F_{0.5} = \mathbf{0.73511}$)
+- [x] **Phase 11: Scaled Partitioned Test Inference Pipeline** (Completed — 1,732,544 test S1 entities processed; 3,839,255 matches; 100% official validation PASS)
+- [x] **Phase 12: Final Submission Packaging & Validation** (Completed — `Antigravity_ER_Team_submission.zip` & `submission.zip` verified)
+
+## Phase 12: Submission Packaging & Integrity Audit
+- **Script**: `scripts/package_submission.py`
+- **Submission Archives Generated**:
+  - `submission/Antigravity_ER_Team_submission.zip`
+  - `submission/submission.zip`
+- **Output Files Verified**:
+  - `output/matching_results.tsv` (70.4 MB, exactly 1,732,545 lines, UTF-8, no quote wrapping)
+  - `output/candidate_pairs.tsv` (808.3 MB, exactly 1,732,545 lines, UTF-8, no quote wrapping)
+- **Official Challenge Validator**: `validate_submission.py` — **PASS (Exit code 0)**.
+- **Reproducibility**: Runnable self-contained code package bundled in `code/business_entity_resolution/` with requirements, model artifacts, and execution scripts.
+
+---
+
+## Phase 11: Scaled Partitioned Test Inference Pipeline
+- **Module**: `scripts/run_test_inference_partitioned.py`
+- **Evaluated Scope**: 1,732,544 unlabelled test entities evaluated against 4.88M Source 2 and 5.08M Source 3 records.
+- **Engineering Architecture**: Country-partitioned streaming pipeline (France $\to$ US $\to$ India) with batched vectorized inference ($2,500$ entities/batch) and immediate disk streaming, keeping working RAM strictly under **2.5 GB**.
+- **Inference Summary by Jurisdiction**:
+  - **France (259,452 S1)**: 9,933,454 candidates, 913,346 matches, 12,504 singletons (4.8%) in 316.9s (818 ent/s).
+  - **United States (663,106 S1)**: 32,883,678 candidates, 1,550,229 matches, 88,041 singletons (13.3%) in 844.3s (785 ent/s).
+  - **India (809,986 S1)**: 35,536,916 candidates, 1,375,680 matches, 207,099 singletons (25.6%) in 1,606.0s (589 ent/s).
+  - **Total Pipeline**: **1,732,544 entities processed in 2,840.4s (~47.3 min)**.
+- **Results**: **3,839,255 total matches** and **307,644 singletons (17.76%)** identified.
+
+---
+
+## Phase 10C: Fine-Tuned Matching Optimization (GPU Challenger Suite)
+- **Script**: `scripts/run_phase10c_experiments.py`
+- **Evaluated Scope**: 15,000 untouched validation holdout entities, 37 discriminative features.
+- **Hardware Acceleration**: NVIDIA GeForce RTX 3050 6GB Laptop GPU (CUDA enabled).
+- **Models Benchmarked**:
+  - **LightGBM Tuned** (`LGB_Deep_Reg_D9_L55`): Macro $F_{0.5} = \mathbf{0.73280}$ (Precision: $0.82522$, Recall: $0.58434$).
+  - **CatBoost GPU Deep** (`depth=7, iter=450`): Macro $F_{0.5} = \mathbf{0.73393}$ (Precision: $\mathbf{0.82755}$, Recall: $0.58442$, Singleton Acc: $88.99\%$). Trained in 3.6s on GPU.
+  - **XGBoost GPU** (`depth=6, n_estimators=250`): Macro $F_{0.5} = \mathbf{0.73323}$ (Precision: $0.82498$, Recall: $0.58694$). Trained in 2.0s on GPU.
+  - **Tri-Model GPU Ensemble** ($0.60 \text{ LGBM} + 0.20 \text{ CatBoost} + 0.20 \text{ XGBoost}$ + Calibrated Margin Policy $T_{S2}=0.76, T_{S3}=0.70, M=0.18$): **New All-Time Peak Macro $F_{0.5} = \mathbf{0.73511}$** (Precision: $0.82571$, Recall: $\mathbf{0.59031}$). Absolute gain of **+0.00458** over Phase 10B.
+- **Artifacts Saved**: `reports/phase10c_fine_tuned_optimization.md`, `reports/phase10c_experiment_results.csv`, `reports/phase10c_step1_reproduction.json`, `reports/phase10c_entity_error_profiling.csv`.
 
 ---
 
