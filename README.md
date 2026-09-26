@@ -5,7 +5,13 @@ In large-scale commercial platforms, business identity data arrives from multipl
 
 ---
 
-## Current best: Stage 2 (public leaderboard 0.943, local validation 0.9644)
+## Latest: tunedstage (public leaderboard 0.974479, validation 0.9818)
+
+`tunedstage/` holds the current best system: v3 features, a multilingual cross-encoder and Stage 3. It includes code, experiment scripts, models, the submitted output and reports. Start with `tunedstage/README.md`.
+
+---
+
+## Previous: Stage 2 (public leaderboard 0.943, local validation 0.9644)
 
 | Folder | Contents |
 |---|---|
