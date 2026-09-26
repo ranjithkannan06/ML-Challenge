@@ -1,0 +1,29 @@
+{
+  "base": {
+    "macro_f05": 0.9768173417106286,
+    "rule": "thr",
+    "param": 0.7,
+    "excl": false,
+    "precision": 0.9941923536717451,
+    "recall": 0.9504123903430166,
+    "singleton_acc": 0.9791816223977028,
+    "wrong_match_pairs": 467,
+    "missed_match_pairs": 4348,
+    "f05_India": 0.9704158780174441,
+    "f05_US": 0.9811601772175668
+  },
+  "ce": {
+    "macro_f05": 0.9815721481878924,
+    "rule": "thr",
+    "param": 0.7,
+    "excl": false,
+    "precision": 0.9959299118869042,
+    "recall": 0.9573578923641989,
+    "singleton_acc": 0.9834888729361091,
+    "wrong_match_pairs": 328,
+    "missed_match_pairs": 3812,
+    "f05_India": 0.9754673681297911,
+    "f05_US": 0.9857137096914902
+  },
+  "n_ce_entities": 100000
+}
