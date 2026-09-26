@@ -1,0 +1,7 @@
+A1000/.venv/
+A1000/input/
+A1000/model/
+A1000/work/
+__pycache__/
+*.py[cod]
+A1000/results/**/candidate_pairs.tsv

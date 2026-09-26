@@ -1,0 +1,68 @@
+{
+  "info": {
+    "fit_entities": 300000,
+    "fit_pairs": 11476458,
+    "val_entities": 40000,
+    "val_pairs": 1529761,
+    "val_candidate_recall": 0.970113407971209,
+    "competition_density_train": 1.0
+  },
+  "variants": {
+    "V1": {
+      "stage1": {
+        "macro_f05": 0.9783431387765237,
+        "rule": "expF",
+        "param": 0.3,
+        "excl": true,
+        "precision": 0.9945226884920634,
+        "recall": 0.9505977380952383,
+        "singleton_acc": 0.9640848117697967,
+        "wrong_match_pairs": 619,
+        "missed_match_pairs": 7277,
+        "f05_India": 0.9725280562599222,
+        "f05_US": 0.9822315855521527
+      },
+      "stage2": {
+        "macro_f05": 0.9816776149593391,
+        "rule": "expF",
+        "param": 0.05,
+        "excl": true,
+        "precision": 0.9962002678571429,
+        "recall": 0.9566422321428573,
+        "singleton_acc": 0.972739073993942,
+        "wrong_match_pairs": 375,
+        "missed_match_pairs": 6404,
+        "f05_India": 0.9750085036671126,
+        "f05_US": 0.9861371362518635
+      }
+    },
+    "V0": {
+      "stage1": {
+        "macro_f05": 0.9677995571819611,
+        "rule": "expF",
+        "param": 0.05,
+        "excl": false,
+        "precision": 0.990480625,
+        "recall": 0.9339063194444445,
+        "singleton_acc": 0.9446127217654695,
+        "wrong_match_pairs": 1114,
+        "missed_match_pairs": 9682,
+        "f05_India": 0.9578214372490492,
+        "f05_US": 0.9744717562727228
+      },
+      "stage2": {
+        "macro_f05": 0.974294881637424,
+        "rule": "thr",
+        "param": 0.7,
+        "excl": false,
+        "precision": 0.9933795634920635,
+        "recall": 0.9475343154761904,
+        "singleton_acc": 0.9762007788836001,
+        "wrong_match_pairs": 823,
+        "missed_match_pairs": 7440,
+        "f05_India": 0.9647537907862632,
+        "f05_US": 0.9806748468142316
+      }
+    }
+  }
+}

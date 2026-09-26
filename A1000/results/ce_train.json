@@ -1,0 +1,8 @@
+{
+  "pairs": 1703693,
+  "steps": 26621,
+  "total_steps": 26621,
+  "final_loss": 0.013317660488939367,
+  "minutes": 31.21889215707779,
+  "amp": "torch.bfloat16"
+}

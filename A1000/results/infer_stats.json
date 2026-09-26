@@ -1,0 +1,26 @@
+{
+  "candidate_pairs": 66370011,
+  "inf_values": 0,
+  "ce_pairs": 2492410,
+  "variants": [
+    "V0",
+    "V1",
+    "V2"
+  ],
+  "competition_groups": 1,
+  "entities_with_matches": {
+    "V0": 1635979,
+    "V1": 1639142,
+    "V2": 1630796
+  },
+  "timings_s": {
+    "load": 141.0,
+    "features": 941.2,
+    "xgboost": 13469.5,
+    "cross_encoder": 881.0,
+    "decision": 161.4,
+    "write": 98.6
+  },
+  "total_runtime_s": 15715,
+  "peak_ram_gib": 19.23
+}

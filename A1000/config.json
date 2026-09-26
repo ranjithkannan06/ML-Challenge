@@ -1,0 +1,16 @@
+{
+  "fit_entities": 300000,
+  "val_entities": 40000,
+  "ce_entities": 150000,
+  "ce_negatives": 8,
+  "ce_max_minutes": 120,
+  "ce_max_pairs": 2000000,
+  "ce_band": [0.005, 0.995],
+  "workers": 0,
+  "infer_qchunk": 100000,
+  "retrieval_args": "",
+  "dataset_zip": "",
+  "dataset_dir": "",
+  "skip_md5": false,
+  "min_free_disk_gb": 35
+}

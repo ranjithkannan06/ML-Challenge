@@ -1,0 +1,379 @@
+[05:24:13] === A1000 run started; config {"fit_entities": 300000, "val_entities": 40000, "ce_entities": 150000, "ce_negatives": 8, "ce_max_minutes": 120, "ce_max_pairs": 2000000, "ce_band": [0.005, 0.995], "workers": 0, "infer_qchunk": 100000, "retrieval_args": "", "dataset_zip": "", "dataset_dir": "", "skip_md5": false, "min_free_disk_gb": 35}
+[05:24:15] python 3.13.7, torch 2.11.0+cu128 (cuda 12.8), xgboost 3.4.1
+[05:24:15] GPU NVIDIA RTX A1000 6GB Laptop GPU, 6.0 GiB; RAM 31.7 GiB; CPU threads 20
+[05:24:15] free disk 26 GiB
+[05:29:30] === A1000 run started; config {"fit_entities": 300000, "val_entities": 40000, "ce_entities": 150000, "ce_negatives": 8, "ce_max_minutes": 120, "ce_max_pairs": 2000000, "ce_band": [0.005, 0.995], "workers": 0, "infer_qchunk": 100000, "retrieval_args": "", "dataset_zip": "", "dataset_dir": "", "skip_md5": false, "min_free_disk_gb": 35}
+[05:29:32] python 3.13.7, torch 2.11.0+cu128 (cuda 12.8), xgboost 3.4.1
+[05:29:32] GPU NVIDIA RTX A1000 6GB Laptop GPU, 6.0 GiB; RAM 31.7 GiB; CPU threads 20
+[05:29:32] free disk 38 GiB
+[05:29:32] extracting student_resource/utils/validate_submission.py
+[05:29:32] extracting student_resource/dataset/test/test_source2.tsv
+[05:29:34] extracting student_resource/dataset/test/test_source3.tsv
+[05:29:37] extracting student_resource/dataset/test/test_source1.tsv
+[05:29:37] extracting student_resource/dataset/train/train_ground_truth.tsv
+[05:29:38] extracting student_resource/dataset/train/train_source2.tsv
+[05:29:40] extracting student_resource/dataset/train/train_source3.tsv
+[05:29:42] extracting student_resource/dataset/train/train_source1.tsv
+[05:29:43] ok  train/train_source1.tsv
+[05:29:44] ok  train/train_source2.tsv
+[05:29:45] ok  train/train_source3.tsv
+[05:29:45] ok  train/train_ground_truth.tsv
+[05:29:45] ok  test/test_source1.tsv
+[05:29:46] ok  test/test_source2.tsv
+[05:29:47] ok  test/test_source3.tsv
+[05:29:47] --- prepare (estimated remaining for the whole run: ~9h 16m)
+[05:29:47] $ E:\Selva\A1000\src\prepare.py
+train_source1.parquet: 2,206,821 rows in 16s
+train_source2.parquet: 5,034,616 rows in 41s
+train_source3.parquet: 5,285,603 rows in 41s
+test_source1.parquet: 1,732,544 rows in 13s
+test_source2.parquet: 4,887,273 rows in 41s
+test_source3.parquet: 5,082,316 rows in 42s
+[05:33:04] --- prepare done in 3.3 min
+[05:33:04] --- retrieve_train (estimated remaining for the whole run: ~8h 46m)
+[05:33:04] $ E:\Selva\A1000\src\retrieve.py --split train --queries all
+queries=2,206,821
+  India: queries 400,000/883,188 690s
+  India: queries 800,000/883,188 1381s
+  India: queries 883,188/883,188 1555s
+India: 883,188 queries done in 1557s
+  US: queries 400,000/1,323,633 1025s
+  US: queries 800,000/1,323,633 2050s
+  US: queries 1,200,000/1,323,633 3075s
+  US: queries 1,323,633/1,323,633 3426s
+US: 1,323,633 queries done in 3428s
+[06:56:34] --- retrieve_train done in 83.5 min
+[06:56:34] --- retrieve_test (estimated remaining for the whole run: ~7h 26m)
+[06:56:34] $ E:\Selva\A1000\src\retrieve.py --split test --queries all
+queries=1,732,544
+  France: queries 259,452/259,452 162s
+France: 259,452 queries done in 163s
+  India: queries 400,000/809,986 793s
+  India: queries 800,000/809,986 1584s
+  India: queries 809,986/809,986 1647s
+India: 809,986 queries done in 1649s
+  US: queries 400,000/663,106 635s
+  US: queries 663,106/663,106 1061s
+US: 663,106 queries done in 1063s
+[07:44:56] --- retrieve_test done in 48.4 min
+[07:44:56] --- features (estimated remaining for the whole run: ~6h 26m)
+[07:44:56] $ E:\Selva\A1000\src\features.py --fit 300000 --val 40000 --ce 150000 --ce-neg 8
+{'fit': 300000, 'val': 40000, 'ce': 150000}
+India: 883,188 queries, 36,435,099 pairs, context ready 73s
+  India fit: 50,000/119,855 queries 2254s
+  India fit: 100,000/119,855 queries 2280s
+  India fit: 119,855/119,855 queries 2290s
+India fit: 119,855 queries, 4,942,461 pairs, positives 396,604 / true pairs 416,350  2301s
+  India val: 16,029/16,029 queries 2593s
+India val: 16,029 queries, 661,146 pairs, positives 52,576 / true pairs 55,158  2595s
+India ce: 59,909 queries, 676,790 text pairs, positives 197,518
+US: 1,323,633 queries, 48,018,886 pairs, context ready 95s
+  US fit: 50,000/180,145 queries 4484s
+  US fit: 100,000/180,145 queries 4508s
+  US fit: 150,000/180,145 queries 4530s
+  US fit: 180,145/180,145 queries 4543s
+US fit: 180,145 queries, 6,533,997 pairs, positives 611,587 / true pairs 623,121  4558s
+  US val: 23,971/23,971 queries 5034s
+US val: 23,971 queries, 868,615 pairs, positives 81,126 / true pairs 82,663  5036s
+US ce: 90,091 queries, 1,026,903 text pairs, positives 306,175
+[10:41:34] --- features done in 176.6 min
+[10:41:34] --- train (estimated remaining for the whole run: ~5h 36m)
+[10:41:34] $ E:\Selva\A1000\src\train.py
+{"fit_entities": 300000, "fit_pairs": 11476458, "val_entities": 40000, "val_pairs": 1529761, "val_candidate_recall": 0.970113407971209, "competition_density_train": 1.0}
+V1 stage 1: F0.5 0.97834  241s
+V1 stage 2: F0.5 0.98168 P 0.9962 R 0.9566 (expF 0.05 excl=True)  428s
+V0 stage 1: F0.5 0.96780  201s
+V0 stage 2: F0.5 0.97429 P 0.9934 R 0.9475 (thr 0.7 excl=False)  385s
+train phase done in 853s
+[10:55:50] --- train done in 14.3 min
+[10:55:50] --- ce (estimated remaining for the whole run: ~4h 46m)
+[10:55:50] $ E:\Selva\A1000\src\ce_stage.py --lo 0.005 --hi 0.995 --max-minutes 120 --max-pairs 2000000
+CE training pairs: 1,703,693 (positives 503,693)
+
+Loading weights:   0%|          | 0/199 [00:00<?, ?it/s]
+Loading weights: 100%|██████████| 199/199 [00:00<00:00, 3642.37it/s]
+[transformers] [1mBertForSequenceClassification LOAD REPORT[0m from: E:\Selva\A1000\model\multilingual_minilm
+Key               | Status  |
+------------------+---------+-
+classifier.bias   | MISSING |
+classifier.weight | MISSING |
+
+Notes:
+- MISSING:	those params were newly initialized because missing from the checkpoint. Consider training on your downstream task.
+CE: tokenized 1,703,693 pairs in 46s (mean length 46.3)
+CE step 500/26,621 loss 0.1241 923 pairs/s ETA 30 min
+CE step 1,000/26,621 loss 0.0827 925 pairs/s ETA 30 min
+CE step 1,500/26,621 loss 0.0693 927 pairs/s ETA 29 min
+CE step 2,000/26,621 loss 0.0597 929 pairs/s ETA 28 min
+CE step 2,500/26,621 loss 0.0551 929 pairs/s ETA 28 min
+CE step 3,000/26,621 loss 0.0479 928 pairs/s ETA 27 min
+CE step 3,500/26,621 loss 0.0439 928 pairs/s ETA 27 min
+CE step 4,000/26,621 loss 0.0460 929 pairs/s ETA 26 min
+CE step 4,500/26,621 loss 0.0430 929 pairs/s ETA 25 min
+CE step 5,000/26,621 loss 0.0430 929 pairs/s ETA 25 min
+CE step 5,500/26,621 loss 0.0420 930 pairs/s ETA 24 min
+CE step 6,000/26,621 loss 0.0381 928 pairs/s ETA 24 min
+CE step 6,500/26,621 loss 0.0300 929 pairs/s ETA 23 min
+CE step 7,000/26,621 loss 0.0373 929 pairs/s ETA 23 min
+CE step 7,500/26,621 loss 0.0426 930 pairs/s ETA 22 min
+CE step 8,000/26,621 loss 0.0281 931 pairs/s ETA 21 min
+CE step 8,500/26,621 loss 0.0327 931 pairs/s ETA 21 min
+CE step 9,000/26,621 loss 0.0312 931 pairs/s ETA 20 min
+CE step 9,500/26,621 loss 0.0280 931 pairs/s ETA 20 min
+CE step 10,000/26,621 loss 0.0335 930 pairs/s ETA 19 min
+CE step 10,500/26,621 loss 0.0307 931 pairs/s ETA 18 min
+CE step 11,000/26,621 loss 0.0222 930 pairs/s ETA 18 min
+CE step 11,500/26,621 loss 0.0256 931 pairs/s ETA 17 min
+CE step 12,000/26,621 loss 0.0252 932 pairs/s ETA 17 min
+CE step 12,500/26,621 loss 0.0247 932 pairs/s ETA 16 min
+CE step 13,000/26,621 loss 0.0293 932 pairs/s ETA 16 min
+CE step 13,500/26,621 loss 0.0246 932 pairs/s ETA 15 min
+CE step 14,000/26,621 loss 0.0232 933 pairs/s ETA 14 min
+CE step 14,500/26,621 loss 0.0348 933 pairs/s ETA 14 min
+CE step 15,000/26,621 loss 0.0207 933 pairs/s ETA 13 min
+CE step 15,500/26,621 loss 0.0186 933 pairs/s ETA 13 min
+CE step 16,000/26,621 loss 0.0169 933 pairs/s ETA 12 min
+CE step 16,500/26,621 loss 0.0184 933 pairs/s ETA 12 min
+CE step 17,000/26,621 loss 0.0196 933 pairs/s ETA 11 min
+CE step 17,500/26,621 loss 0.0191 933 pairs/s ETA 10 min
+CE step 18,000/26,621 loss 0.0197 934 pairs/s ETA 10 min
+CE step 18,500/26,621 loss 0.0226 933 pairs/s ETA 9 min
+CE step 19,000/26,621 loss 0.0196 933 pairs/s ETA 9 min
+CE step 19,500/26,621 loss 0.0159 933 pairs/s ETA 8 min
+CE step 20,000/26,621 loss 0.0219 933 pairs/s ETA 8 min
+CE step 20,500/26,621 loss 0.0172 933 pairs/s ETA 7 min
+CE step 21,000/26,621 loss 0.0218 933 pairs/s ETA 6 min
+CE step 21,500/26,621 loss 0.0196 932 pairs/s ETA 6 min
+CE step 22,000/26,621 loss 0.0133 932 pairs/s ETA 5 min
+CE step 22,500/26,621 loss 0.0178 932 pairs/s ETA 5 min
+CE step 23,000/26,621 loss 0.0135 932 pairs/s ETA 4 min
+CE step 23,500/26,621 loss 0.0142 933 pairs/s ETA 4 min
+CE step 24,000/26,621 loss 0.0224 933 pairs/s ETA 3 min
+CE step 24,500/26,621 loss 0.0093 933 pairs/s ETA 2 min
+CE step 25,000/26,621 loss 0.0189 933 pairs/s ETA 2 min
+CE step 25,500/26,621 loss 0.0108 933 pairs/s ETA 1 min
+CE step 26,000/26,621 loss 0.0139 933 pairs/s ETA 1 min
+CE step 26,500/26,621 loss 0.0229 933 pairs/s ETA 0 min
+CE step 26,621/26,621 loss 0.0133 933 pairs/s ETA 0 min
+
+Writing model shards:   0%|          | 0/1 [00:00<?, ?it/s]
+Writing model shards: 100%|██████████| 1/1 [00:00<00:00,  3.15it/s]
+Writing model shards: 100%|██████████| 1/1 [00:00<00:00,  3.14it/s]
+
+Loading weights:   0%|          | 0/201 [00:00<?, ?it/s]
+Loading weights: 100%|██████████| 201/201 [00:00<00:00, 3286.75it/s]
+CE scored fit band: 234,473 of 11,476,458 pairs in 89s (2645 pairs/s), AUC 0.9454
+CE scored val band: 32,416 of 1,529,761 pairs in 13s (2591 pairs/s), AUC 0.9451
+V2 stage 3 (with cross-encoder): F0.5 0.98468 P 0.9979 R 0.9597 (expF 0.2 excl=True)  vs V1 0.98168
+ce phase done in 2185s
+[11:32:24] --- ce done in 36.6 min
+[11:32:24] --- infer (estimated remaining for the whole run: ~1h 56m)
+[11:32:24] $ E:\Selva\A1000\src\infer.py --qchunk 100000
+variants: ['V0', 'V1', 'V2']
+
+Loading weights:   0%|          | 0/201 [00:00<?, ?it/s]
+Loading weights: 100%|██████████| 201/201 [00:00<00:00, 3623.44it/s]
+competition groups: 1 (train density 1.0000)
+  France: 100,000/259,452 queries  RAM 5.5 GiB  505s
+  France: 200,000/259,452 queries  RAM 3.9 GiB  1574s
+  France: 259,452/259,452 queries  RAM 3.4 GiB  2255s
+France V0: 863,088 matches
+France V1: 856,612 matches
+France V2: 825,811 matches
+  India: 100,000/809,986 queries  RAM 12.2 GiB  567s
+  India: 200,000/809,986 queries  RAM 5.3 GiB  1580s
+  India: 300,000/809,986 queries  RAM 6.0 GiB  2670s
+  India: 400,000/809,986 queries  RAM 6.1 GiB  3774s
+  India: 500,000/809,986 queries  RAM 6.2 GiB  4871s
+  India: 600,000/809,986 queries  RAM 6.4 GiB  5973s
+  India: 700,000/809,986 queries  RAM 5.6 GiB  7069s
+  India: 800,000/809,986 queries  RAM 4.6 GiB  8303s
+  India: 809,986/809,986 queries  RAM 4.6 GiB  8341s
+India V0: 2,708,778 matches
+India V1: 2,711,424 matches
+India V2: 2,643,535 matches
+  US: 100,000/663,106 queries  RAM 7.0 GiB  355s
+  US: 200,000/663,106 queries  RAM 7.4 GiB  932s
+  US: 300,000/663,106 queries  RAM 5.6 GiB  1846s
+  US: 400,000/663,106 queries  RAM 5.8 GiB  2599s
+  US: 500,000/663,106 queries  RAM 5.0 GiB  3311s
+  US: 600,000/663,106 queries  RAM 4.8 GiB  4333s
+  US: 663,106/663,106 queries  RAM 4.5 GiB  4936s
+US V0: 2,358,121 matches
+US V1: 2,311,466 matches
+US V2: 2,245,709 matches
+{
+  "candidate_pairs": 66370011,
+  "inf_values": 0,
+  "ce_pairs": 2492410,
+  "variants": [
+    "V0",
+    "V1",
+    "V2"
+  ],
+  "competition_groups": 1,
+  "entities_with_matches": {
+    "V0": 1635979,
+    "V1": 1639142,
+    "V2": 1630796
+  },
+  "timings_s": {
+    "load": 141.0,
+    "features": 941.2,
+    "xgboost": 13469.5,
+    "cross_encoder": 881.0,
+    "decision": 161.4,
+    "write": 98.6
+  },
+  "total_runtime_s": 15715,
+  "peak_ram_gib": 19.23
+}
+[15:54:30] --- infer done in 262.1 min
+[15:54:30] $ E:\Selva\A1000\src\verify.py --out E:\Selva\A1000\results\output_V0 --validator E:\Selva\A1000\work\utils\validate_submission.py
+{
+  "test_s1": 1732544,
+  "test_s2": 4887273,
+  "test_s3": 5082316,
+  "matching_rows": 1732544,
+  "matching_duplicate_s1_rows": 0,
+  "matching_missing_s1": 0,
+  "matching_unknown_s1": 0,
+  "matching_pairs": 5929987,
+  "matching_duplicate_ids_within_row": 0,
+  "matching_invalid_prefix": 0,
+  "matching_nonexistent_ids": 0,
+  "matching_malformed_lists": 0,
+  "candidate_rows": 1732544,
+  "candidate_duplicate_s1_rows": 0,
+  "candidate_missing_s1": 0,
+  "candidate_unknown_s1": 0,
+  "candidate_pairs": 66370011,
+  "candidate_duplicate_ids_within_row": 0,
+  "candidate_invalid_prefix": 0,
+  "candidate_nonexistent_ids": 0,
+  "candidate_malformed_lists": 0,
+  "final_matches_missing_from_candidates": 0,
+  "final_matches": 5929987,
+  "singletons": 96565,
+  "single_match_entities": 102803,
+  "multi_match_entities": 1533176,
+  "s2_matches": 2881979,
+  "s3_matches": 3048008
+}
+validator: PASS
+ML Challenge 2026 — submission validator
+  test dir: E:\Selva\A1000\work\dataset\test
+  required S1 entities: 1732544
+  valid S2/S3 match IDs: 9969589
+  matching_results.tsv: 1732544 rows (96565 empty, 1635979 non-empty).
+  candidate_pairs.tsv: 1732544 rows (0 empty, 1732544 non-empty).
+
+PASS — no blocking issues found. Safe to submit.
+[16:00:09] verify V0: PASS
+[16:00:09] $ E:\Selva\A1000\src\verify.py --out E:\Selva\A1000\results\output_V1 --validator E:\Selva\A1000\work\utils\validate_submission.py
+{
+  "test_s1": 1732544,
+  "test_s2": 4887273,
+  "test_s3": 5082316,
+  "matching_rows": 1732544,
+  "matching_duplicate_s1_rows": 0,
+  "matching_missing_s1": 0,
+  "matching_unknown_s1": 0,
+  "matching_pairs": 5879502,
+  "matching_duplicate_ids_within_row": 0,
+  "matching_invalid_prefix": 0,
+  "matching_nonexistent_ids": 0,
+  "matching_malformed_lists": 0,
+  "candidate_rows": 1732544,
+  "candidate_duplicate_s1_rows": 0,
+  "candidate_missing_s1": 0,
+  "candidate_unknown_s1": 0,
+  "candidate_pairs": 66370011,
+  "candidate_duplicate_ids_within_row": 0,
+  "candidate_invalid_prefix": 0,
+  "candidate_nonexistent_ids": 0,
+  "candidate_malformed_lists": 0,
+  "final_matches_missing_from_candidates": 0,
+  "final_matches": 5879502,
+  "singletons": 93402,
+  "single_match_entities": 104637,
+  "multi_match_entities": 1534505,
+  "s2_matches": 2863877,
+  "s3_matches": 3015625
+}
+validator: PASS
+ML Challenge 2026 — submission validator
+  test dir: E:\Selva\A1000\work\dataset\test
+  required S1 entities: 1732544
+  valid S2/S3 match IDs: 9969589
+  matching_results.tsv: 1732544 rows (93402 empty, 1639142 non-empty).
+  candidate_pairs.tsv: 1732544 rows (0 empty, 1732544 non-empty).
+
+PASS — no blocking issues found. Safe to submit.
+[16:04:06] verify V1: PASS
+[16:04:06] $ E:\Selva\A1000\src\verify.py --out E:\Selva\A1000\results\output_V2 --validator E:\Selva\A1000\work\utils\validate_submission.py
+{
+  "test_s1": 1732544,
+  "test_s2": 4887273,
+  "test_s3": 5082316,
+  "matching_rows": 1732544,
+  "matching_duplicate_s1_rows": 0,
+  "matching_missing_s1": 0,
+  "matching_unknown_s1": 0,
+  "matching_pairs": 5715055,
+  "matching_duplicate_ids_within_row": 0,
+  "matching_invalid_prefix": 0,
+  "matching_nonexistent_ids": 0,
+  "matching_malformed_lists": 0,
+  "candidate_rows": 1732544,
+  "candidate_duplicate_s1_rows": 0,
+  "candidate_missing_s1": 0,
+  "candidate_unknown_s1": 0,
+  "candidate_pairs": 66370011,
+  "candidate_duplicate_ids_within_row": 0,
+  "candidate_invalid_prefix": 0,
+  "candidate_nonexistent_ids": 0,
+  "candidate_malformed_lists": 0,
+  "final_matches_missing_from_candidates": 0,
+  "final_matches": 5715055,
+  "singletons": 101748,
+  "single_match_entities": 120991,
+  "multi_match_entities": 1509805,
+  "s2_matches": 2779230,
+  "s3_matches": 2935825
+}
+validator: PASS
+ML Challenge 2026 — submission validator
+  test dir: E:\Selva\A1000\work\dataset\test
+  required S1 entities: 1732544
+  valid S2/S3 match IDs: 9969589
+  matching_results.tsv: 1732544 rows (101748 empty, 1630796 non-empty).
+  candidate_pairs.tsv: 1732544 rows (0 empty, 1732544 non-empty).
+
+PASS — no blocking issues found. Safe to submit.
+[16:06:46] verify V2: PASS
+[16:06:46] # A1000 overnight run: results
+
+Finished 2026-09-26 16:06
+
+| Variant | What | Val macro F0.5 | Precision | Recall | India | US | Validator | Test matches |
+|---|---|---|---|---|---|---|---|---|
+| V0 | reference: LB-0.943 recipe on full-density data | 0.97429 | 0.9934 | 0.9475 | 0.9648 | 0.9807 | PASS | 5929987 |
+| V1 | new features (legal form, name frequency, token difference, flags) + sibling | 0.98168 | 0.9962 | 0.9566 | 0.9750 | 0.9861 | PASS | 5879502 |
+| V2 | V1 + multilingual cross-encoder (stage 3) | 0.98468 | 0.9979 | 0.9597 | 0.9790 | 0.9885 | PASS | 5715055 |
+
+Previous best: local validation 0.96444, public leaderboard 0.943.
+
+**Recommended upload: `results/output_V2/matching_results.tsv`** (highest validation F0.5 0.98468 among outputs that passed the validator).
+
+## Phase timings (minutes)
+
+- prepare: 3.3
+- retrieve_train: 83.5
+- retrieve_test: 48.4
+- features: 176.6
+- train: 14.3
+- ce: 36.6
+- infer: 262.1
+- verify: 12.3
+[16:06:46] === ALL DONE in 10.6 h. Open results/RESULTS.md; send results/send_to_claude.zip to Claude.
