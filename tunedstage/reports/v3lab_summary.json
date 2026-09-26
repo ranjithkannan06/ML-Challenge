@@ -1,0 +1,102 @@
+{
+  "BASE": {
+    "macro_f05": 0.9768173417106286,
+    "rule": "thr",
+    "param": 0.7,
+    "excl": false,
+    "precision": 0.9941923536717451,
+    "recall": 0.9504123903430166,
+    "singleton_acc": 0.9791816223977028,
+    "wrong_match_pairs": 467,
+    "missed_match_pairs": 4348,
+    "f05_India": 0.9704158780174441,
+    "f05_US": 0.9811601772175668
+  },
+  "E1_ctx": {
+    "macro_f05": 0.9767978818245331,
+    "rule": "thr",
+    "param": 0.7,
+    "excl": false,
+    "precision": 0.9942766691790168,
+    "recall": 0.9505397032068309,
+    "singleton_acc": 0.9798994974874372,
+    "wrong_match_pairs": 466,
+    "missed_match_pairs": 4348,
+    "f05_India": 0.970252724882742,
+    "f05_US": 0.9812382006840397
+  },
+  "E2_country_rule": {
+    "macro_f05": 0.9770113497626244,
+    "per_country_rules": [
+      [
+        "India",
+        "thr",
+        0.65,
+        false,
+        0.970805431292222,
+        9934
+      ],
+      [
+        "US",
+        "thr",
+        0.75,
+        false,
+        0.9812215248691584,
+        14643
+      ]
+    ]
+  },
+  "E3_capacity": {
+    "macro_f05": 0.9769234433506482,
+    "rule": "thr",
+    "param": 0.7,
+    "excl": false,
+    "precision": 0.9940865637055165,
+    "recall": 0.9510853805112665,
+    "singleton_acc": 0.9777458722182341,
+    "wrong_match_pairs": 478,
+    "missed_match_pairs": 4296,
+    "f05_India": 0.9707198286223679,
+    "f05_US": 0.9811320555688231,
+    "best_iteration": 470
+  },
+  "E4_stage3": {
+    "macro_f05": 0.9769685950459516,
+    "rule": "expF",
+    "param": 0.3,
+    "excl": false,
+    "precision": 0.9933589509097098,
+    "recall": 0.9507113858550162,
+    "singleton_acc": 0.9569274946159368,
+    "wrong_match_pairs": 452,
+    "missed_match_pairs": 4428,
+    "f05_India": 0.9702750293037842,
+    "f05_US": 0.981509596349147
+  },
+  "E5_lgbm": {
+    "macro_f05": 0.9765108916668417,
+    "rule": "thr",
+    "param": 0.75,
+    "excl": false,
+    "precision": 0.9953166465484893,
+    "recall": 0.9476489665456993,
+    "singleton_acc": 0.9813352476669059,
+    "wrong_match_pairs": 383,
+    "missed_match_pairs": 4592,
+    "f05_India": 0.9700070457281293,
+    "f05_US": 0.9809231846092147
+  },
+  "E5_blend": {
+    "macro_f05": 0.9770044258142371,
+    "rule": "thr",
+    "param": 0.7,
+    "excl": false,
+    "precision": 0.9945276458632443,
+    "recall": 0.9502090126851083,
+    "singleton_acc": 0.9813352476669059,
+    "wrong_match_pairs": 452,
+    "missed_match_pairs": 4369,
+    "f05_India": 0.9710694289225367,
+    "f05_US": 0.9810308042286435
+  }
+}

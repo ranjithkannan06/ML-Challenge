@@ -1,0 +1,17 @@
+{
+  "system": "Stage 2 (champion submitted 2026-09-26 03:15, public LB 0.943)",
+  "code": "D:/ml/coding/stage2_pipeline (hash-tracked models in D:/ml/ber_work/artifacts/experiments/stage2_test/models)",
+  "reproduction": {"expected_val_f05": 0.96444, "reproduced_val_f05": 0.96444, "difference": 0.0,
+                   "script": "src/scripts/stage2_train_production.py", "train_runtime_s": 143},
+  "validation": {"entities": 24577, "true_pairs": 84923, "macro_f05": 0.96444, "precision": 0.98669, "recall": 0.93407,
+                 "singleton_accuracy": 0.92319, "false_merge_rate": 0.07681, "wrong_match_pairs": 926,
+                 "missed_match_pairs": 5970, "entities_with_wrong_match": 837, "f05_India": 0.95542, "f05_US": 0.97055,
+                 "candidate_recall": 0.97014, "blocking_missed_pairs": 2536, "model_missed_pairs": 3434,
+                 "decision_rule": "expected-F0.5, floor 0.2, no exclusivity"},
+  "leaderboard": {"public_macro_f05": 0.943, "validation_gap": -0.0214},
+  "test_inference": {"queries": 1732544, "candidate_pairs": 66370000, "candidates_per_entity": 38.3,
+                     "retrieval_runtime_s": {"France": 173, "India": 1686, "US": 1084, "total": 2943},
+                     "stage2_runtime_s": 1232, "peak_ram_gib": 9.4, "peak_vram_mib_device": 2633},
+  "training": {"fit_entities": 100000, "fit_pairs": 3827116, "retrieval_density": 0.1359},
+  "hardware": {"cpu": "i5-13420H 8C/12T", "gpu": "RTX 3050 Laptop 6 GB", "ram_gib": 15.6}
+}
