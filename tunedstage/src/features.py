@@ -93,7 +93,7 @@ def main():
         p = build_pairs(res)
         del res
         if dropped:
-            p = p[~np.isin(q_ids, list(dropped))[p.qi.values]].reset_index(drop=True)
+            p = p[~pd.Index(q_ids).isin(dropped)[p.qi.values]].reset_index(drop=True)  # hash lookup (np.isin on str is O(n*m))
         p = add_target_context(p)
         q_df = s1i.loc[q_ids].reset_index()
         tg = target_table("train", country)
@@ -101,7 +101,7 @@ def main():
         qpos = pd.Series(np.arange(len(q_ids)), index=q_ids)
         print(f"{country}: {len(q_ids):,} queries, {len(p):,} pairs, context ready {time.time() - t0:.0f}s", flush=True)
         for part, ids_ in chosen.items():
-            qmask = np.isin(q_ids, list(ids_))
+            qmask = pd.Index(q_ids).isin(ids_)
             if not qmask.any():
                 continue
             sub = p[qmask[p.qi.values]]

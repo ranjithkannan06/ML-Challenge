@@ -104,6 +104,12 @@ def main():
         cf = ce_features(d.qkey.values, band, sc)
         cf.index = d.index
         X[part] = pd.concat([d[f1 + (["qid", "label"] if part == "fit" else [])], s, cf], axis=1)
+        del s, cf
+    slim = ["qid", "t", "label", "qkey", "n_true", "country"]
+    val, hold = val[slim].copy(), hold[slim].copy()  # free the full feature tables before stage-3 training
+    del fit, band_scores
+    import gc
+    gc.collect()
     f3 = f2 + CE_FEATURES
     b3 = train(X["fit"], f3)
     p3 = predict(b3, X["val"], f3)

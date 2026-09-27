@@ -23,8 +23,9 @@ def entity_split(qids: np.ndarray, frac: float, seed: int) -> set:
 def train(df: pd.DataFrame, feats: list, seed: int = 0, params: dict = None):
     """XGBoost with early stopping on 10% of the given (training) entities, never validation."""
     es = df.qid.isin(entity_split(df.qid.values, 0.10, 100 + seed)).values
-    dtr = xgb.QuantileDMatrix(df.loc[~es, feats], df.label[~es])
-    des = xgb.DMatrix(df.loc[es, feats], df.label[es])
+    # float32 numpy (not pandas): avoids a hidden float64 copy of the whole table inside XGBoost
+    dtr = xgb.QuantileDMatrix(df.loc[~es, feats].to_numpy(np.float32), df.label.values[~es], feature_names=list(feats))
+    des = xgb.DMatrix(df.loc[es, feats].to_numpy(np.float32), df.label.values[es], feature_names=list(feats))
     return xgb.train({**PARAMS, **(params or {}), "seed": seed}, dtr, num_boost_round=3000, evals=[(des, "es")],
                      early_stopping_rounds=60, verbose_eval=False)
 
@@ -32,7 +33,11 @@ def train(df: pd.DataFrame, feats: list, seed: int = 0, params: dict = None):
 def predict(bst, df, feats, it=None):
     """Probabilities at the best early-stopping iteration."""
     it = bst.best_iteration if it is None else it
-    return bst.predict(xgb.DMatrix(df[feats]), iteration_range=(0, it + 1))
+    out = np.empty(len(df), np.float32)
+    for i in range(0, len(df), 2_000_000):  # chunked float32 conversion keeps peak RAM low
+        out[i:i + 2_000_000] = bst.predict(xgb.DMatrix(df[feats].iloc[i:i + 2_000_000].to_numpy(np.float32),
+                                                       feature_names=list(feats)), iteration_range=(0, it + 1))
+    return out
 
 
 def oof_stage(fit: pd.DataFrame, val: pd.DataFrame, feats: list, folds: int = 2):
