@@ -35,8 +35,15 @@ artifacts/v2/*.parquet
 artifacts/v2/*.pt
 artifacts/v2/*.npz
 
+# Model weights & large binaries (>100MB GitHub limit)
+*.safetensors
+*.bin
+
+# Secrets & credentials
+*.pem
+*.key
+.env*
+
 # tunedstage large artifacts
 tunedstage/output/*.tsv
-tunedstage/models/ce_model/*.safetensors
-
 tunedstage/notebook_run/
