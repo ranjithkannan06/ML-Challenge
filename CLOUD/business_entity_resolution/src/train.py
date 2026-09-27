@@ -6,6 +6,7 @@ V0 (reference = the LB 0.943 recipe on the same data): base + number -> 17 sibli
 Every variant's decision rule is chosen on validation only; validation entities are never trained on.
 Writes {BER_ARTIFACTS}/models/<variant>/, p1 tables for the cross-encoder phase, and <results>/train_summary.json
 """
+import gc
 import json
 import os
 import sys
@@ -100,8 +101,14 @@ def main():
         print(f"{name} stage 1: F0.5 {r1['macro_f05']:.5f}  {time.time() - t1:.0f}s", flush=True)
         fs, vs = sib(fit, oof, Ts, extra), sib(val, pv, Ts, extra)
         f2 = f1 + (SIB3_FEATURES if extra else SIB_FEATURES)
-        fit2 = pd.concat([fit[f1 + ["qid", "label"]], fs], axis=1)
-        val2 = pd.concat([val[f1], vs], axis=1)
+        # sibling columns are added in place (no 2nd copy of the multi-GB fit table: peak RAM)
+        for c in fs.columns:
+            fit[c] = fs[c].values
+        for c in vs.columns:
+            val[c] = vs[c].values
+        del fs, vs
+        gc.collect()
+        fit2, val2 = fit, val
         b2 = train(fit2, f2)
         p2 = predict(b2, val2, f2)
         r2 = evaluate(val, p2, truth_n, country)
@@ -131,7 +138,8 @@ def main():
             fit[keep].assign(p1=oof).to_parquet(V2 / "feat" / "p1_fit.parquet", index=False)
             val[keep].assign(p1=pv).to_parquet(V2 / "feat" / "p1_val.parquet", index=False)
             hold[keep].assign(p1=ph1).to_parquet(V2 / "feat" / "p1_hold.parquet", index=False)
-        del oof, pv, folds, fs, vs, fit2, val2, b2, ph1, ph2
+        del oof, pv, folds, fit2, val2, b2, ph1, ph2
+        gc.collect()
         json.dump(summary, open(RESULTS / "train_summary.json", "w"), indent=2, default=float)
     print(f"train phase done in {time.time() - t0:.0f}s", flush=True)
 

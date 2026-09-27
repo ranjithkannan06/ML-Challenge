@@ -49,10 +49,13 @@ LOG = None
 def log(msg: str):
     """Print and append to results/run_log.txt."""
     line = f"[{time.strftime('%H:%M:%S')}] {msg}"
-    print(line, flush=True)
-    if LOG:
-        LOG.write(line + "\n")
-        LOG.flush()
+    try:  # a failed console/log write (e.g. under memory pressure) must never kill the run
+        print(line, flush=True)
+        if LOG:
+            LOG.write(line + "\n")
+            LOG.flush()
+    except OSError:
+        pass
 
 
 def keep_awake():
@@ -159,9 +162,12 @@ def run_script(name: str, script: str, args: list, env: dict) -> int:
         line = line.rstrip()
         if "Warning" in line or "warn(" in line:
             continue
-        print(line, flush=True)
-        LOG.write(line + "\n")
-        LOG.flush()
+        try:  # never let a failed console/log write kill the run
+            print(line, flush=True)
+            LOG.write(line + "\n")
+            LOG.flush()
+        except OSError:
+            pass
         tail = (tail + [line])[-80:]
     p.wait()
     if p.returncode:
@@ -307,6 +313,8 @@ def main():
     ]
     if not cfg["use_neural"]:
         phases = [ph for ph in phases if ph[0] != "neural"]
+    if not cfg.get("use_ce", True):  # fast mode: no cross-encoder stage
+        phases = [ph for ph in phases if ph[0] != "ce"]
     timings = json.load(open(RESULTS / "timings.json")) if (RESULTS / "timings.json").exists() else {}
     t_run = time.time()
     for name, script, a, optional in phases:

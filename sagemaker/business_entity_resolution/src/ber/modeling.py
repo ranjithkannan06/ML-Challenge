@@ -1,5 +1,6 @@
 """XGBoost training, out-of-fold stage 1, official per-entity macro F0.5, decision-rule sweep, bundles."""
 import json
+import os
 from pathlib import Path
 
 import numpy as np
@@ -20,11 +21,38 @@ def entity_split(qids: np.ndarray, frac: float, seed: int) -> set:
     return set(u[rng.random(len(u)) < frac])
 
 
+class _Batches(xgb.DataIter):
+    """Feeds rows `idx` of df[feats] to XGBoost in float32 batches (low peak host RAM)."""
+
+    def __init__(self, df, feats, idx, batch=1_000_000):
+        self.df, self.cols, self.idx, self.batch, self.i = df, [df.columns.get_loc(c) for c in feats], idx, batch, 0
+        self.feats = list(feats)
+        super().__init__()
+
+    def next(self, input_data):
+        if self.i >= len(self.idx):
+            return False
+        rows = self.idx[self.i:self.i + self.batch]
+        input_data(data=self.df.iloc[rows, self.cols].to_numpy(np.float32),
+                   label=self.df.label.values[rows], feature_names=self.feats)
+        self.i += self.batch
+        return True
+
+    def reset(self):
+        self.i = 0
+
+
 def train(df: pd.DataFrame, feats: list, seed: int = 0, params: dict = None):
     """XGBoost with early stopping on 10% of the given (training) entities, never validation."""
     es = df.qid.isin(entity_split(df.qid.values, 0.10, 100 + seed)).values
-    # float32 numpy (not pandas): avoids a hidden float64 copy of the whole table inside XGBoost
-    dtr = xgb.QuantileDMatrix(df.loc[~es, feats].to_numpy(np.float32), df.label.values[~es], feature_names=list(feats))
+    tr = ~es
+    cap = int(os.environ.get("BER_XGB_MAX_ROWS", 3_600_000))   # rows that fit a 6 GB GPU with ~150 features
+    if tr.sum() > cap:  # whole entities are sampled (never single pairs), so entity context stays intact
+        keep = entity_split(df.qid.values[tr], cap / tr.sum(), 200 + seed)
+        tr &= df.qid.isin(keep).values
+        print(f"  xgb: training on {tr.sum():,} rows (entity sample, cap {cap:,})", flush=True)
+    # training matrix streamed in 1M-row float32 batches: XGBoost never needs one huge host copy of the table
+    dtr = xgb.QuantileDMatrix(_Batches(df, feats, np.flatnonzero(tr)), max_bin=PARAMS["max_bin"])
     des = xgb.DMatrix(df.loc[es, feats].to_numpy(np.float32), df.label.values[es], feature_names=list(feats))
     return xgb.train({**PARAMS, **(params or {}), "seed": seed}, dtr, num_boost_round=3000, evals=[(des, "es")],
                      early_stopping_rounds=60, verbose_eval=False)

@@ -198,10 +198,12 @@ def main():
                 anc = fwd.rank_c.values < args.hop_anchors
                 a_q, a_t = fwd.qi.values[anc], fwd_trow[anc]
                 ua, inv = np.unique(a_t, return_inverse=True)
-                va_c, _ = view(vectorize(pool, proj, tg.iloc[ua]), "c")
+                va_c = torch.empty((len(ua), 512), dtype=torch.float16)   # filled in chunks: low peak RAM
+                for a0 in range(0, len(ua), 200_000):
+                    va_c[a0:a0 + 200_000] = view(vectorize(pool, proj, tg.iloc[ua[a0:a0 + 200_000]]), "c")[0]
                 hs = hi = None
             rk = []
-            for b0 in range(0, n_t, BLOCK):
+            for b0 in (range(0, n_t, BLOCK) if (rev_ks or args.hop_anchors > 0) else []):
                 vb = vectorize(pool, proj, tg.iloc[b0:b0 + BLOCK])
                 nb = len(tg.iloc[b0:b0 + BLOCK])
                 for v, k in rev_ks.items():
@@ -276,6 +278,10 @@ def main():
                 arr = np.full(len(allk), NOT_IN_VIEW, np.int8)
                 arr[fpos] = fwd[c].values
                 u[c] = arr
+            fast = os.environ.get("BER_FAST_SIMS") == "1"   # reuse forward similarities (fast mode)
+            if fast:
+                sn0, sa0, sk0 = (np.full(len(allk), np.nan, np.float32) for _ in range(3))
+                sn0[fpos], sa0[fpos], sk0[fpos] = fwd.sn.values, fwd.sa.values, fwd.sk.values
             nv = np.zeros(len(allk), np.int8)
             nv[fpos] = fwd.n_views.values
             u["n_views"] = nv
@@ -287,7 +293,20 @@ def main():
             order = np.argsort(tr, kind="stable")
             bounds = np.searchsorted(tr[order], np.arange(0, n_t + BLOCK, BLOCK))
             sn, sa, sk = (np.zeros(len(u), np.float32) for _ in range(3))
-            for bi_, b0 in enumerate(range(0, n_t, BLOCK)):
+            if fast:  # only pairs that the forward search did not score, and only their records
+                sn, sa, sk = sn0, sa0, sk0
+                need = np.flatnonzero(np.isnan(sn))
+                ut, inv_t = np.unique(tr[need], return_inverse=True)
+                for c0 in range(0, len(ut), BLOCK):
+                    sel = (inv_t >= c0) & (inv_t < c0 + BLOCK)
+                    rows, lt = need[sel], inv_t[sel] - c0
+                    vb = vectorize(pool, proj, tg.iloc[ut[c0:c0 + BLOCK]])
+                    sn[rows] = pair_dot(vq["name"], vb["name"], qi[rows], lt)
+                    sa[rows] = pair_dot(vq["addr"], vb["addr"], qi[rows], lt)
+                    sk[rows] = pair_dot(vq["skel"], vb["skel"], qi[rows], lt)
+                    del vb
+                del sn0, sa0, sk0
+            for bi_, b0 in enumerate([] if fast else range(0, n_t, BLOCK)):
                 rows = order[bounds[bi_]:bounds[bi_ + 1]]
                 if not len(rows):
                     continue

@@ -100,6 +100,9 @@ def main():
     tid = TargetIds("test")
     n_s2 = n_source2("test")
     files = [f for f in sorted((V2 / "cand").glob("union_test_*.parquet")) if not f.stem.endswith("_qids")]
+    only = os.environ.get("BER_INFER_ONLY", "")  # helper mode: score only these countries (probabilities only)
+    if only:
+        files = [f for f in files if f.stem.split("_")[-1] in only.split(",")]
     if not files:
         sys.exit("STOP: no test candidate union (run candidates.py --split test)")
     d_train = variants[0].meta["competition_density_train"]
@@ -202,8 +205,9 @@ def main():
             d = pd.concat(scored[v.name], ignore_index=True)
             keep = d.p.values >= 1e-3  # saved so a new decision rule never needs re-inference (redecide.py)
             pd.DataFrame({"qid": q_ids[d.qkey.values[keep]], "t": d.t.values[keep].astype(np.int32),
-                          "p": d.p.values[keep].astype(np.float32)}).to_parquet(probs_dir / f"{v.name}_{country}.parquet",
+                          "p": d.p.values[keep].astype(np.float32)}).to_parquet(probs_dir / f"{v.name}_{country}.tmp",
                                                                                   index=False)
+            os.replace(probs_dir / f"{v.name}_{country}.tmp", probs_dir / f"{v.name}_{country}.parquet")
             pol = v.meta["policy"]
             if pol["excl"]:
                 d = exclusive(d)
@@ -216,6 +220,10 @@ def main():
         del p, scored, tg, ctx
         torch.cuda.empty_cache()
 
+    if only:  # helper: the probabilities are saved; the main run turns them into the outputs
+        cand_f.close()
+        print(f"helper done: {only}", flush=True)
+        return
     all_ids = s1.entity_id.tolist()
     cand_f.writelines(f"{q}\t\n" for q in all_ids if q not in seen)
     cand_f.close()
