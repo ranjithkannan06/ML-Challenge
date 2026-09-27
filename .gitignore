@@ -25,6 +25,10 @@ Thumbs.db
 catboost_info/
 staging/
 submission/*.zip
+submission/*.tsv
+SUBMIT_*/*.tsv
+SUBMIT_*/*.csv
+SUBMIT_*/*.zip
 output/*.tsv
 output_stage2/*.tsv
 
