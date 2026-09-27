@@ -1,5 +1,6 @@
 # Data archives & raw datasets
 *.zip
+*.zip.*
 *.tar.gz
 
 # Python cache & bytecode

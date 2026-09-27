@@ -38,7 +38,12 @@ if __name__ == "__main__":  # heavy imports only in the main process: hashing wo
     from ber.topk import pair_dot, topk_search
     from ber.vectors import Projector, vectorize
     RESULTS = Path(os.environ.get("BER_RESULTS", str(V2.parent / "results")))
-BLOCK = int(os.environ.get("BER_CAND_BLOCK", 1_000_000))
+try:  # smaller record blocks on 16-24 GB machines
+    import psutil
+    _ram = psutil.virtual_memory().total
+except Exception:
+    _ram = 64 * 2**30
+BLOCK = int(os.environ.get("BER_CAND_BLOCK", 1_000_000 if _ram > 24 * 2**30 else 400_000))
 CH_FEATURES = ["f_fwd", "f_rev", "rev_best", "f_hop", "hop_score", "f_nn", "nn_score", "nn_rank_q", "nn_rank_t",
                "f_key", "n_src"]
 RANKS = ["rank_n", "rank_a", "rank_c", "rank_k", "rank_d"]
@@ -83,7 +88,28 @@ def main():
     ap.add_argument("--val", type=int, default=40_000)
     ap.add_argument("--hold", type=int, default=40_000)
     ap.add_argument("--aux", type=int, default=150_000)
+    ap.add_argument("--country", default="", help="internal: process only this country (one process per country)")
     args = ap.parse_args()
+    if not args.country:  # run every country in its own process so memory is fully released in between
+        import subprocess
+        files = sorted((V2 / "cand").glob(f"{args.split}_all_*.pt"))
+        for f in files:
+            c = f.stem.split("_")[-1]
+            rc = subprocess.call([sys.executable, "-u", __file__] + sys.argv[1:] + ["--country", c])
+            if rc:
+                sys.exit(rc)
+        if args.split == "train":
+            rs = {}
+            for f in sorted(RESULTS.glob("recall_train_*.json")):
+                rs[f.stem.split("_")[-1]] = json.load(open(f))
+            if rs:
+                tot = {k: sum(r[k] for r in rs.values()) for k in ("true_pairs", "forward_found", "union_found")}
+                rs["overall"] = {"forward_recall": tot["forward_found"] / tot["true_pairs"],
+                                 "union_recall": tot["union_found"] / tot["true_pairs"], **tot}
+                json.dump(rs, open(RESULTS / "recall_train.json", "w"), indent=2)
+                print(f"G1 candidate recall: forward {rs['overall']['forward_recall']:.4f} -> union "
+                      f"{rs['overall']['union_recall']:.4f} (target >= 0.995)", flush=True)
+        return
     t_all = time.time()
     rev_ks = {kv.split("=")[0]: int(kv.split("=")[1]) for kv in args.rev_ks.split(",") if kv}
     split = args.split
@@ -101,7 +127,7 @@ def main():
         tid = TargetIds("train")
     with Pool(WORKERS) as pool:
         proj = Projector({k: z[k] for k in z.files})
-        for f in sorted((V2 / "cand").glob(f"{split}_all_*.pt")):
+        for f in sorted((V2 / "cand").glob(f"{split}_all_{args.country}.pt")):
             country = f.stem.split("_")[-1]
             dst = V2 / "cand" / f"union_{split}_{country}.parquet"
             if dst.exists():
@@ -129,7 +155,18 @@ def main():
                 if (qpos_e < 0).any():
                     sys.exit(f"STOP: embeddings of {split} {country} do not cover every Source-1 query")
                 Eq = torch.from_numpy(np.ascontiguousarray(np.load(ef, mmap_mode="r")[qpos_e]))
-                Et = torch.from_numpy(np.load(et))
+                Et = np.load(et, mmap_mode="r")   # sliced lazily by topk_search / pair_dot
+                nn_cache = V2 / "cand" / f"nnedges_{split}_{country}.npz"   # a retry skips the slow neural search
+            if use_nn and nn_cache.exists():
+                c = np.load(nn_cache)
+                edges["nn"] = c["kf"]
+                attrs["nn_rank_q"] = (c["kf"], c["rf"], "min")
+                if "kr" in c.files:
+                    edges["nnr"] = c["kr"]
+                    attrs["nn_rank_t"] = (c["kr"], c["rt"], "min")
+                del c
+                print(f"  neural: {len(edges['nn']):,} forward + {len(edges.get('nnr', [])):,} reverse pairs (cached)", flush=True)
+            elif use_nn:
                 _, i = topk_search(Eq, Et, args.nn_k)
                 i = i.numpy()
                 qq = np.repeat(np.arange(len(q_ids), dtype=np.int64), args.nn_k)
@@ -147,6 +184,8 @@ def main():
                     kr = keyed(i.ravel()[ok], tr[ok])
                     edges["nnr"] = kr
                     attrs["nn_rank_t"] = (kr, rr[ok].astype(np.float32), "min")
+                np.savez(nn_cache, kf=attrs["nn_rank_q"][0], rf=attrs["nn_rank_q"][1],
+                         **({"kr": attrs["nn_rank_t"][0], "rt": attrs["nn_rank_t"][1]} if "nn_rank_t" in attrs else {}))
                 del Et, i, qq, rr
                 gc.collect()
                 print(f"  neural: {len(edges['nn']):,} forward + {len(edges.get('nnr', [])):,} reverse pairs  "
@@ -263,7 +302,7 @@ def main():
             u["sd"] = ((sk + sa) / 2).astype(np.float32)
             del vq, sn, sa, sk, order
             if use_nn:
-                Et = torch.from_numpy(np.load(et, mmap_mode="r")[:])
+                Et = np.load(et, mmap_mode="r")
                 u["nn_score"] = pair_dot(Eq, Et, qi, tr)
                 del Et, Eq
             else:
@@ -287,12 +326,13 @@ def main():
                 fhit = fk[np.clip(np.searchsorted(fk, tk), 0, len(fk) - 1)] == tk
                 recall[country] = {"true_pairs": int(len(tk)), "forward_found": int(fhit.sum()), "union_found": int(hit.sum()),
                                    "cand_per_s1_forward": float(len(fk) / len(q_ids)), "cand_per_s1_union": float(len(u) / len(q_ids))}
+                json.dump(recall[country], open(RESULTS / f"recall_train_{country}.json", "w"), indent=2)
                 print(f"  G1 recall ({len(tk):,} validation+holdout true pairs): forward {fhit.mean():.4f} -> union {hit.mean():.4f}",
                       flush=True)
             del u
             gc.collect()
             torch.cuda.empty_cache()
-    if split == "train" and recall:
+    if False and split == "train" and recall:  # aggregated by the parent process
         tot = {k: sum(r[k] for r in recall.values()) for k in ("true_pairs", "forward_found", "union_found")}
         recall["overall"] = {"forward_recall": tot["forward_found"] / tot["true_pairs"],
                              "union_recall": tot["union_found"] / tot["true_pairs"], **tot}
