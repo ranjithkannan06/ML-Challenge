@@ -1,0 +1,42 @@
+{
+  "dataset_zip": "",
+  "dataset_dir": "",
+  "skip_md5": false,
+  "min_free_disk_gb": 120,
+  "workers": 0,
+
+  "retrieval_args": "--k n=15,a=15,c=25,k=15,d=15 --qbatch 1000000 --block 2000000",
+  "rev_ks": "c=2,d=2,n=1,a=1",
+  "hop_anchors": 2,
+  "hop_k": 6,
+  "key_cap": 20,
+
+  "use_neural": true,
+  "neural_model": "intfloat/multilingual-e5-base",
+  "neural_pairs": 500000,
+  "neural_batch": 128,
+  "neural_max_minutes": 60,
+  "enc_batch": 512,
+  "nn_k": 20,
+  "nn_rev_k": 2,
+
+  "fit_entities": 300000,
+  "val_entities": 40000,
+  "hold_entities": 40000,
+  "ce_entities": 150000,
+  "context_drop": 0.19,
+
+  "ce_models": [
+    {"name": "minilm", "base": "model/multilingual_minilm"},
+    {"name": "mdeberta", "base": "microsoft/mdeberta-v3-base"}
+  ],
+  "ce_seeds": 1,
+  "ce_top_k": 3,
+  "ce_band": [0.005, 0.995],
+  "ce_batch": 64,
+  "ce_negatives": 8,
+  "ce_max_minutes": 60,
+  "ce_max_pairs": 2000000,
+
+  "infer_qchunk": 50000
+}
