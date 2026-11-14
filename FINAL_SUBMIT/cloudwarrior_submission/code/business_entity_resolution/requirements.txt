@@ -1,0 +1,19 @@
+# Exact versions installed on the laptop that produced our submission (Windows 11, Python 3.13.11).
+# PyTorch is installed separately to match your CUDA driver; we used torch==2.11.0 with CUDA 12.8:
+#   pip install torch==2.11.0 --index-url https://download.pytorch.org/whl/cu128
+numpy==2.5.3
+pandas==3.0.6
+pyarrow==25.0.1
+scikit-learn==1.9.0
+scipy==1.18.0
+xgboost==3.4.1
+rapidfuzz==3.14.6
+unidecode==1.4.0
+psutil==7.2.2
+transformers==5.17.0
+tokenizers==0.23.2
+safetensors==0.8.0
+huggingface_hub==1.32.0
+sentencepiece==0.2.2
+protobuf==7.36.2
+tabulate==0.10.0

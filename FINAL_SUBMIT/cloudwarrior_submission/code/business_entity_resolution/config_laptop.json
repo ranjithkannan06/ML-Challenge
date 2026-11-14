@@ -1,0 +1,43 @@
+{
+ "dataset_dir": "dataset",
+ "validator": "",
+ "skip_md5": true,
+ "min_free_disk_gb": 30,
+ "workers": 6,
+ "retrieval_args": "",
+ "rev_ks": "c=2,n=1",
+ "hop_anchors": 1,
+ "hop_k": 6,
+ "key_cap": 20,
+ "use_neural": true,
+ "neural_model": "intfloat/multilingual-e5-small",
+ "neural_pairs": 300000,
+ "neural_batch": 96,
+ "neural_max_minutes": 20,
+ "enc_batch": 512,
+ "nn_k": 10,
+ "nn_rev_k": 2,
+ "fit_entities": 150000,
+ "val_entities": 40000,
+ "hold_entities": 40000,
+ "ce_entities": 150000,
+ "context_drop": 0.19,
+ "train_v0": false,
+ "ce_models": [
+  {
+   "name": "minilm",
+   "base": "model/multilingual_minilm"
+  }
+ ],
+ "ce_seeds": 1,
+ "ce_top_k": 3,
+ "ce_band": [
+  0.005,
+  0.995
+ ],
+ "ce_batch": 64,
+ "ce_negatives": 8,
+ "ce_max_minutes": 15,
+ "ce_max_pairs": 1000000,
+ "infer_qchunk": 40000
+}

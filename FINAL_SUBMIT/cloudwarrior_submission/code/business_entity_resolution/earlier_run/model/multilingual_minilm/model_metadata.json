@@ -1,0 +1,17 @@
+{
+  "repo": "microsoft/Multilingual-MiniLM-L12-H384",
+  "revision": "6e8c1ec6b4ec4e3fc6eb7d2cd834fcd582b61daf",
+  "license": "mit",
+  "license_source": "Hugging Face model card metadata",
+  "architecture": [
+    "BertModel"
+  ],
+  "params": 117653760,
+  "vocab_size": 250037,
+  "hidden_size": 384,
+  "layers": 12,
+  "tokenizer": "XLMRobertaTokenizer",
+  "tokenizer_vocab": 250002,
+  "tokenizer_check": "identical to sentencepiece on 7 multilingual probes",
+  "downloaded": "2026-09-26 01:01:16"
+}

@@ -1,0 +1,17 @@
+# Exact versions tested (Python 3.13, CUDA 12.8). PyTorch is installed by setup_env.py with the CUDA build
+# that matches this laptop's NVIDIA driver.
+numpy==2.5.3
+pandas==3.0.6
+pyarrow==25.0.1
+scikit-learn==1.9.0
+scipy==1.18.0
+xgboost==3.4.1
+rapidfuzz==3.14.6
+unidecode==1.4.0
+psutil==7.2.2
+transformers==5.17.0
+tokenizers==0.23.2
+safetensors==0.8.0
+huggingface_hub==1.32.0
+sentencepiece==0.2.2
+tabulate==0.10.0

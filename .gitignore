@@ -24,11 +24,19 @@ Thumbs.db
 # Experiment & staging artifacts
 catboost_info/
 staging/
-submission/*.zip
-submission/*.tsv
+submission/**
+SUBMIT_*/**/*.tsv
+SUBMIT_*/**/*.csv
+SUBMIT_*/**/*.zip
 SUBMIT_*/*.tsv
 SUBMIT_*/*.csv
 SUBMIT_*/*.zip
+FINAL_SUBMIT/**/*.tsv
+FINAL_SUBMIT/**/*.csv
+FINAL_SUBMIT/**/*.zip
+FINAL_SUBMIT/*.tsv
+FINAL_SUBMIT/*.csv
+FINAL_SUBMIT/*.zip
 output/*.tsv
 output_stage2/*.tsv
 
